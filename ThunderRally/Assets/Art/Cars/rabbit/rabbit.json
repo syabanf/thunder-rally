@@ -1,0 +1,19 @@
+{
+ "name": "rabbit",
+ "materials": [
+  {
+   "name": "rabbit_Skin0",
+   "maps": {
+    "baseColor": "rabbit_Skin0_baseColor.png",
+    "normal": "rabbit_Skin0_normal.png"
+   }
+  },
+  {
+   "name": "rabbit_Skin1",
+   "maps": {
+    "baseColor": "rabbit_Skin1_baseColor.png",
+    "normal": "rabbit_Skin1_normal.png"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "reaper",
+ "materials": [
+  {
+   "name": "reaper_Skin0",
+   "maps": {
+    "baseColor": "reaper_Skin0_baseColor.png",
+    "normal": "reaper_Skin0_normal.png",
+    "metallicRoughness": "reaper_Skin0_metallicRoughness.png"
+   }
+  }
+ ]
+}

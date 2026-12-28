@@ -1,0 +1,12 @@
+{
+ "name": "panda",
+ "materials": [
+  {
+   "name": "panda_Skin0",
+   "maps": {
+    "baseColor": "panda_Skin0_baseColor.png",
+    "normal": "panda_Skin0_normal.png"
+   }
+  }
+ ]
+}

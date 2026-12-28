@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Road_hell
+  m_Shader: {fileID: 4800000, guid: 2ff9dfb1bb1d84cbe97f41beef9d5e8a, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: a66678df4defd42d78c2a40f320f6243, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 9f6c326e345d34c86a88abd83ea6e2af, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoughMap:
+        m_Texture: {fileID: 2800000, guid: 5c6929c8faa05413fb559e8712d2a371, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Across: 0
+    - _Dashes: 0
+    - _Gloss: 0.45
+    - _HalfWidth: 7.5
+    - _LampSide: 8.900001
+    - _LampStep: 32.014248
+    - _LapLength: 2989.3303
+    - _Markings: 0.25
+    - _Snow: 0
+    - _Tile: 3
+    - _Variation: 0.75
+    - _Wet: 0
+    m_Colors:
+    - _EdgeColor: {r: 0.85, g: 0.85, b: 0.82, a: 1}
+    - _Ember: {r: 2.6, g: 0.62, b: 0.07, a: 1}
+    - _LampColor: {r: 6, g: 2.3, b: 0.6, a: 1}
+    - _Tint: {r: 1.9, g: 1.85, b: 1.9, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
