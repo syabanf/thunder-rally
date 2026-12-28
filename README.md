@@ -75,7 +75,7 @@ HIGH di komputer memakai semua partikel dan bayangan 4096 sampai 170 m. FAST dan
 ## Mengubah game
 
 - `ThunderRally/`: proyek Unity 6000.7. Menu **Thunder Rally > Rebuild Everything** merakit ulang prefab dan scene, **Build for Web** membuat build rilis.
-- `BlenderSource/raw/`: model asli dari Sketchfab. Sepuluh berkas di atas 100 MB ada di lampiran [Release `source-models`](https://github.com/syabanf/thunder-rally/releases/tag/source-models); unduh ke folder ini kalau mau memproses ulang model.
+- `BlenderSource/raw/`: model asli dari Sketchfab. Sepuluh berkas di atas 100 MB ada di lampiran [Release `source-models`](https://github.com/syabanf/thunder-rally/releases/tag/source-models); unduh ke folder ini dan ekstrak dengan `gunzip *.gz` kalau mau memproses ulang model. Build game tidak membutuhkannya.
 - `BlenderSource/scripts/`: pembuat trek (`make_track.py`), pemandangan lima trek pembalap (`make_themes.py`) kota dan salju (`make_places.py`), serta surga dan neraka (`make_beyond.py`), ketiganya memakai `scenery.py`, properti (`make_props.py`), item (`make_items.py`), kart (`process_kart.py`, dan `make_karts.py` untuk lima kart yang dirakit sendiri), pembalap berangka dan bentuk wajah (`process_driver.py`), pewarnaan patung Jesus (`make_jesus.py`).
 - `server/`: server room. `npm test` menjalankan tes protokolnya.
 - `CREDITS.md`: atribusi model CC BY. Isinya juga tampil di menu Credits, dan harus ikut bila game dibagikan.
