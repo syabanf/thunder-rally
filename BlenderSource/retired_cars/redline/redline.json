@@ -1,0 +1,175 @@
+{
+ "name": "redline",
+ "wheels": {
+  "FL": {
+   "center": [
+    0.7904365062713623,
+    -1.2177762985229492,
+    0.37361961603164673
+   ],
+   "radius": 0.367237389087677,
+   "width": 0.2526701092720032
+  },
+  "FR": {
+   "center": [
+    -0.7913087606430054,
+    -1.2185611724853516,
+    0.373653769493103
+   ],
+   "radius": 0.36695396900177,
+   "width": 0.25003719329833984
+  },
+  "RL": {
+   "center": [
+    0.7346740961074829,
+    1.2166533470153809,
+    0.38639765977859497
+   ],
+   "radius": 0.38570088148117065,
+   "width": 0.47325533628463745
+  },
+  "RR": {
+   "center": [
+    -0.7427014112472534,
+    1.21968412399292,
+    0.3779876232147217
+   ],
+   "radius": 0.3779876232147217,
+   "width": 0.45720094442367554
+  }
+ },
+ "materials": [
+  {
+   "name": "redline_Material_3_002",
+   "source": "Material_3.002",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {
+    "baseColor": "redline_Material_3_002_baseColor.png",
+    "metallicRoughness": "redline_Material_3_002_metallicRoughness.png"
+   }
+  },
+  {
+   "name": "redline_Material_4_002",
+   "source": "Material_4.002",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {
+    "baseColor": "redline_Material_4_002_baseColor.png",
+    "metallicRoughness": "redline_Material_4_002_metallicRoughness.png"
+   }
+  },
+  {
+   "name": "redline_Material_0_002",
+   "source": "Material_0.002",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {
+    "baseColor": "redline_Material_0_002_baseColor.png",
+    "metallicRoughness": "redline_Material_0_002_metallicRoughness.png"
+   }
+  },
+  {
+   "name": "redline_Material_1_002",
+   "source": "Material_1.002",
+   "color": [
+    0.11764699965715408,
+    0.11764699965715408,
+    0.11764699965715408,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.9647058844566345,
+   "alpha": 0.13257183134555817,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "redline_Material_2_002",
+   "source": "Material_2.002",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {
+    "baseColor": "redline_Material_2_002_baseColor.png",
+    "metallicRoughness": "redline_Material_2_002_metallicRoughness.png"
+   }
+  }
+ ],
+ "min": [
+  -1.0280088186264038,
+  -2.2938740253448486,
+  0.11976046860218048
+ ],
+ "max": [
+  1.0265897512435913,
+  2.3049991130828857,
+  1.364423155784607
+ ]
+}

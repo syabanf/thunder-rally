@@ -1,0 +1,254 @@
+{
+ "name": "gtx",
+ "wheels": {
+  "FL": {
+   "center": [
+    0.9489461183547974,
+    -1.2780601978302002,
+    0.33983325958251953
+   ],
+   "radius": 0.33983325958251953,
+   "width": 0.2683454751968384
+  },
+  "FR": {
+   "center": [
+    -0.9230687618255615,
+    -1.313692569732666,
+    0.33983325958251953
+   ],
+   "radius": 0.33983325958251953,
+   "width": 0.2683454751968384
+  },
+  "RL": {
+   "center": [
+    0.9489461183547974,
+    1.2958765029907227,
+    0.33983325958251953
+   ],
+   "radius": 0.33983325958251953,
+   "width": 0.2683454751968384
+  },
+  "RR": {
+   "center": [
+    -0.9230687618255615,
+    1.2958765029907227,
+    0.33983325958251953
+   ],
+   "radius": 0.33983325958251953,
+   "width": 0.2683454751968384
+  }
+ },
+ "materials": [
+  {
+   "name": "gtx_Metal_Black_001",
+   "source": "Metal-Black.001",
+   "color": [
+    0.006705330219119787,
+    0.006705330219119787,
+    0.006705330219119787,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.9982805252075195,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "gtx_Old_Metal",
+   "source": "Old_Metal",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.8211145401000977,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {
+    "baseColor": "gtx_Old_Metal_baseColor.png",
+    "normal": "gtx_Old_Metal_normal.png"
+   }
+  },
+  {
+   "name": "gtx_Material_002",
+   "source": "Material.002",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 10.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "gtx_Car_paint",
+   "source": "Car_paint",
+   "color": [
+    0.0,
+    0.23509307205677032,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.7664785385131836,
+   "roughness": 0.0,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "gtx_material",
+   "source": "material",
+   "color": [
+    0.47353100776672363,
+    0.02217390015721321,
+    0.03189599886536598,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.9650344848632812,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "gtx_Black_Iron",
+   "source": "Black_Iron",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.05942875146865845,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "gtx_Glass",
+   "source": "Glass",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.8211145401000977,
+   "alpha": 0.028952470049262047,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "gtx_Logo1_001",
+   "source": "Logo1.001",
+   "color": [
+    0.19028566777706146,
+    0.19028566777706146,
+    0.19028566777706146,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.0,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "gtx_Material_003",
+   "source": "Material.003",
+   "color": [
+    1.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.8040408492088318,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "emissionStrength": 10.0,
+   "coat": 0.0,
+   "maps": {}
+  }
+ ],
+ "min": [
+  -1.0722397565841675,
+  -2.2924978733062744,
+  0.13319626450538635
+ ],
+ "max": [
+  1.0981169939041138,
+  2.3256173133850098,
+  1.3336498737335205
+ ]
+}

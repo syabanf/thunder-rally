@@ -1,0 +1,29 @@
+{
+ "name": "raccoon",
+ "wheels": {},
+ "materials": [
+  {
+   "name": "raccoon_Skin0",
+   "source": "raccoon_Skin0",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.6,
+   "alpha": 1,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "emissionStrength": 0,
+   "maps": {
+    "baseColor": "raccoon_Skin0_baseColor.png",
+    "normal": "raccoon_Skin0_normal.png"
+   }
+  }
+ ]
+}
