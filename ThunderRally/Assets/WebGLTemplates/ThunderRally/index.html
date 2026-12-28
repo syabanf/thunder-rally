@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 const mobile = /Android|iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const pages = location.hostname.endsWith(".github.io");      // GitHub Pages: files only, no game server
 // A phone opens as the controller for a game on another screen. "Play on this phone" and room links open the game.
-if (mobile && !/[?&](play|room=)/.test(location.search)) location.replace("controller.html" + location.search);
+if (mobile && !pages && !/[?&](play|room=)/.test(location.search)) location.replace("controller.html" + location.search);
 </script>
 <title>{{{ PRODUCT_NAME }}}</title>
 <style>
@@ -42,9 +43,16 @@ if (mobile) {
 }
 const webgl = document.createElement("canvas").getContext("webgl2");
 const phoneData = mobile && webgl?.getExtension("WEBGL_compressed_texture_astc");
+// pages/sw.js unpacks the game files there. It has to be in charge of this page before the first download.
+const unpacker = !pages ? Promise.resolve() : new Promise(ready => {
+  const worker = navigator.serviceWorker;
+  if (worker.controller) ready();
+  worker.addEventListener("controllerchange", ready, { once: true });
+  worker.register("sw.js").then(() => worker.ready).then(r => r.active.postMessage("claim"));
+});
 const fail = text => { $("load").style.display = "flex"; $("note").textContent = text; };
 if (!webgl) fail("This game needs WebGL 2. Open it in a current version of Chrome, Edge, Firefox or Safari.");
-else createUnityInstance($("game"), {
+else unpacker.then(() => createUnityInstance($("game"), {
   dataUrl: "Build/" + (phoneData ? "{{{ DATA_FILENAME }}}".replace(/^[^.]*/, "Phone") : "{{{ DATA_FILENAME }}}"),
   frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
   codeUrl: "Build/{{{ CODE_FILENAME }}}",
@@ -53,7 +61,7 @@ else createUnityInstance($("game"), {
   productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
   productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
   devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
-}, p => { $("fill").style.width = p * 100 + "%"; }).then(unity => {
+}, p => { $("fill").style.width = p * 100 + "%"; })).then(unity => {
   window.unity = unity;
   $("load").style.opacity = 0;
   setTimeout(() => $("load").style.display = "none", 420);

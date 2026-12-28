@@ -23,6 +23,14 @@ Tutup proyek di Unity Editor sebelum menjalankan `build.sh`. Build pertama mengi
 
 Buka http://localhost:8123. Server Node ini menyajikan `ThunderRally/Builds/Web` sekaligus menangani room online di alamat yang sama (`/ws`).
 
+## Terbitkan ke GitHub Pages
+
+```bash
+node pages/publish.mjs
+```
+
+Perintah ini mengirim `ThunderRally/Builds/Web` ke cabang `gh-pages`, dan game tampil di https://syabanf.github.io/thunder-rally/. Pages hanya menyajikan berkas, jadi di sana tidak ada balapan online dan ponsel tidak bisa menjadi kontroler. Keduanya butuh `server/`. Ponsel yang membuka alamat itu langsung masuk ke game.
+
 ## Main online dengan teman
 
 1. **RACE ONLINE**, isi nama, lalu **CREATE ROOM**.
