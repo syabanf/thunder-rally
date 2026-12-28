@@ -5,6 +5,8 @@
 /ThunderRally/[Ll]ogs/
 /ThunderRally/[Uu]serSettings/
 /ThunderRally/Builds/
+/ThunderRally/Data/
+/build.log
 *.csproj
 *.sln
 *.slnx

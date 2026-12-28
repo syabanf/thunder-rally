@@ -2,11 +2,24 @@
 
 Game balap kart 3D untuk browser: sepuluh pembalap dengan kart masing-masing, dua belas trek (dari Thunder Bowl sampai Heaven Above, Hellfire Pass, dan The Afterlife), slide turbo tiga tahap, enam item, dan balapan online sampai 8 pemain lewat kode room.
 
-## Main di komputer ini
+## Pasang dan main
+
+Yang dibutuhkan: Git, Node, dan Unity 6000.7.0f1 dengan modul **Web Build Support** (pasang lewat Unity Hub, lisensi sudah aktif). Hasil build tidak ikut di repo, jadi bangun sendiri setelah clone:
 
 ```bash
-cd server && npm install && npm start
+git clone https://github.com/syabanf/thunder-rally.git
+cd thunder-rally
+./build.sh
+cd server && npm start
 ```
+
+Setiap ada perubahan baru:
+
+```bash
+git pull && ./build.sh
+```
+
+Tutup proyek di Unity Editor sebelum menjalankan `build.sh`. Build pertama mengimpor semua model dan jauh lebih lama; build berikutnya memakai hasil impor itu. Di Windows, jalankan lewat Git Bash. Kalau Unity terpasang di folder lain, isi variabel `UNITY` dengan alamat programnya.
 
 Buka http://localhost:8123. Server Node ini menyajikan `ThunderRally/Builds/Web` sekaligus menangani room online di alamat yang sama (`/ws`).
 
