@@ -1,0 +1,27 @@
+# Unity: rebuilt by the Editor
+/ThunderRally/[Ll]ibrary/
+/ThunderRally/[Tt]emp/
+/ThunderRally/[Oo]bj/
+/ThunderRally/[Ll]ogs/
+/ThunderRally/[Uu]serSettings/
+/ThunderRally/Builds/
+*.csproj
+*.sln
+*.slnx
+
+# Blender: backups, and originals over GitHub's 100 MB limit (attached to the source-models release)
+*.blend1
+__pycache__/
+/BlenderSource/raw/beyond.blend
+/BlenderSource/raw/gtx.blend
+/BlenderSource/raw/kart_bull.blend
+/BlenderSource/raw/kart_parts.blend
+/BlenderSource/raw/kart_spirits.blend
+/BlenderSource/raw/places.blend
+/BlenderSource/raw/scene_before_karts.blend
+/BlenderSource/raw/spirits.blend
+/BlenderSource/raw/stock12.blend
+/BlenderSource/raw/themes.blend
+
+node_modules/
+.DS_Store

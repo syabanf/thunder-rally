@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "thunder-rally", "runtimeExecutable": "node", "runtimeArgs": ["server/server.mjs"], "port": 8123 }
+  ]
+}
