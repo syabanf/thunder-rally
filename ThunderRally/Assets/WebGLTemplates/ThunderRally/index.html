@@ -7,7 +7,7 @@
 const mobile = /Android|iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const pages = location.hostname.endsWith(".github.io");      // GitHub Pages: files only, no game server
 // A phone opens as the controller for a game on another screen. "Play on this phone" and room links open the game.
-if (mobile && !pages && !/[?&](play|room=)/.test(location.search)) location.replace("controller.html" + location.search);
+if (mobile && !/[?&](play|room=)/.test(location.search)) location.replace("controller.html" + location.search);
 </script>
 <title>{{{ PRODUCT_NAME }}}</title>
 <style>

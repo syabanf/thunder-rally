@@ -13,9 +13,12 @@ const git = (...args) => execFileSync('git', args, { cwd: site, encoding: 'utf8'
 
 rmSync(site, { recursive: true, force: true });
 cpSync(join(builds, 'Web'), site, { recursive: true });
-rmSync(join(site, 'controller.html'));          // pairing a phone needs the game server
-for (const file of ['unpack.mjs', 'unpack-track.js', 'brotli.js']) copyFileSync(join(here, file), join(site, file));
+for (const file of ['unpack.mjs', 'unpack-track.js', 'brotli.js', 'phone-link.js', 'peerjs.js']) copyFileSync(join(here, file), join(site, file));
 writeFileSync(join(site, '.nojekyll'), '');
+for (const page of ['index.html', 'controller.html']) {
+  const path = join(site, page);
+  writeFileSync(path, readFileSync(path, 'utf8').replace('<head>', '<head>\n<script src="peerjs.js"></script>\n<script src="phone-link.js"></script>'));
+}
 
 const sizes = {};
 for (const file of readdirSync(join(site, 'Build')).filter(f => f.endsWith('.br'))) {

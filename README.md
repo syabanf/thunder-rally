@@ -29,7 +29,7 @@ Buka http://localhost:8123. Server Node ini menyajikan `ThunderRally/Builds/Web`
 node pages/publish.mjs
 ```
 
-Perintah ini mengirim `ThunderRally/Builds/Web` ke cabang `gh-pages`, dan game tampil di https://syabanf.github.io/thunder-rally/. Pages hanya menyajikan berkas, jadi di sana tidak ada balapan online dan ponsel tidak bisa menjadi kontroler. Keduanya butuh `server/`. Ponsel yang membuka alamat itu langsung masuk ke game.
+Perintah ini mengirim `ThunderRally/Builds/Web` ke cabang `gh-pages`, dan game tampil di https://syabanf.github.io/thunder-rally/. Pages hanya menyajikan berkas, jadi balapan online tidak ada di sana karena butuh `server/`. Ponsel tetap bisa menjadi kontroler: ia tersambung langsung ke layar game lewat WebRTC, dan layanan publik PeerJS (`0.peerjs.com`) mempertemukan keduanya lewat kode. Pakai Wi-Fi yang sama supaya sambungannya lancar. Kodenya ada di `pages/phone-link.js`.
 
 ## Main online dengan teman
 
