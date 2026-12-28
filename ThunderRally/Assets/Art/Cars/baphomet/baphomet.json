@@ -1,0 +1,13 @@
+{
+ "name": "baphomet",
+ "materials": [
+  {
+   "name": "baphomet_Skin0",
+   "maps": {
+    "baseColor": "baphomet_Skin0_baseColor.png",
+    "normal": "baphomet_Skin0_normal.png",
+    "metallicRoughness": "baphomet_Skin0_metallicRoughness.png"
+   }
+  }
+ ]
+}

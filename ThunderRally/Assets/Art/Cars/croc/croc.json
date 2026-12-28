@@ -1,0 +1,11 @@
+{
+ "name": "croc",
+ "materials": [
+  {
+   "name": "croc_Skin0",
+   "maps": {
+    "baseColor": "croc_Skin0_baseColor.png"
+   }
+  }
+ ]
+}

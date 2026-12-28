@@ -1,0 +1,17 @@
+{
+ "name": "bull",
+ "materials": [
+  {
+   "name": "bull_Skin0",
+   "maps": {
+    "baseColor": "bull_Skin0_baseColor.png"
+   }
+  },
+  {
+   "name": "bull_Skin1",
+   "maps": {
+    "baseColor": "bull_Skin1_baseColor.png"
+   }
+  }
+ ]
+}

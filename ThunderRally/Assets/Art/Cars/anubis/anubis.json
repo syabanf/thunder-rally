@@ -1,0 +1,13 @@
+{
+ "name": "anubis",
+ "materials": [
+  {
+   "name": "anubis_Skin0",
+   "maps": {
+    "baseColor": "anubis_Skin0_baseColor.png",
+    "normal": "anubis_Skin0_normal.png",
+    "metallicRoughness": "anubis_Skin0_metallicRoughness.png"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "hanoman",
+ "materials": [
+  {
+   "name": "hanoman_Skin0",
+   "maps": {
+    "baseColor": "hanoman_Skin0_baseColor.png",
+    "normal": "hanoman_Skin0_normal.png",
+    "metallicRoughness": "hanoman_Skin0_metallicRoughness.png"
+   }
+  }
+ ]
+}

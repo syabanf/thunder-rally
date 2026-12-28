@@ -1,0 +1,13 @@
+{
+ "name": "jesus",
+ "materials": [
+  {
+   "name": "jesus_Skin0",
+   "maps": {
+    "baseColor": "jesus_Skin0_baseColor.png",
+    "normal": "jesus_Skin0_normal.png",
+    "metallicRoughness": "jesus_Skin0_metallicRoughness.png"
+   }
+  }
+ ]
+}

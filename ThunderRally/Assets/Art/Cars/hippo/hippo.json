@@ -1,0 +1,11 @@
+{
+ "name": "hippo",
+ "materials": [
+  {
+   "name": "hippo_Skin0",
+   "maps": {
+    "baseColor": "hippo_Skin0_baseColor.png"
+   }
+  }
+ ]
+}
