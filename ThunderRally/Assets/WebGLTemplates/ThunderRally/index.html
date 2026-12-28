@@ -43,18 +43,13 @@ if (mobile) {
 }
 const webgl = document.createElement("canvas").getContext("webgl2");
 const phoneData = mobile && webgl?.getExtension("WEBGL_compressed_texture_astc");
-// pages/sw.js unpacks the game files there. It has to be in charge of this page before the first download.
-const unpacker = !pages ? Promise.resolve() : new Promise(ready => {
-  const worker = navigator.serviceWorker;
-  if (worker.controller) ready();
-  worker.addEventListener("controllerchange", ready, { once: true });
-  worker.register("sw.js").then(() => worker.ready).then(r => r.active.postMessage("claim"));
-});
+const framework = "Build/{{{ FRAMEWORK_FILENAME }}}";
 const fail = text => { $("load").style.display = "flex"; $("note").textContent = text; };
 if (!webgl) fail("This game needs WebGL 2. Open it in a current version of Chrome, Edge, Firefox or Safari.");
-else unpacker.then(() => createUnityInstance($("game"), {
+// GitHub Pages cannot serve packed files as such: pages/unpack.mjs opens them there.
+else (pages ? import("./unpack.mjs").then(m => m.script(framework)) : Promise.resolve(framework)).then(frameworkUrl => createUnityInstance($("game"), {
   dataUrl: "Build/" + (phoneData ? "{{{ DATA_FILENAME }}}".replace(/^[^.]*/, "Phone") : "{{{ DATA_FILENAME }}}"),
-  frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+  frameworkUrl,
   codeUrl: "Build/{{{ CODE_FILENAME }}}",
   streamingAssetsUrl: phoneData ? "StreamingAssets/phone" : "StreamingAssets",
   companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
