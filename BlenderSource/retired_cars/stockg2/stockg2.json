@@ -1,0 +1,251 @@
+{
+ "name": "stockg2",
+ "wheels": {
+  "FL": {
+   "center": [
+    0.7445312142372131,
+    -1.371167778968811,
+    0.33375999331474304
+   ],
+   "radius": 0.3337591588497162,
+   "width": 0.33383047580718994
+  },
+  "FR": {
+   "center": [
+    -0.7445312142372131,
+    -1.371167778968811,
+    0.33375999331474304
+   ],
+   "radius": 0.3337591588497162,
+   "width": 0.33383047580718994
+  },
+  "RL": {
+   "center": [
+    0.7715477347373962,
+    1.371167778968811,
+    0.3337591588497162
+   ],
+   "radius": 0.3337591588497162,
+   "width": 0.33383047580718994
+  },
+  "RR": {
+   "center": [
+    -0.7715477347373962,
+    1.371167778968811,
+    0.3337591588497162
+   ],
+   "radius": 0.3337591588497162,
+   "width": 0.33383047580718994
+  }
+ },
+ "materials": [
+  {
+   "name": "stockg2_RimPaint",
+   "source": "RimPaint",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.0,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_RimAccent",
+   "source": "RimAccent",
+   "color": [
+    0.8008279800415039,
+    0.5250610113143921,
+    0.009126669727265835,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.0,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_CarPaint",
+   "source": "CarPaint",
+   "color": [
+    0.018947100266814232,
+    0.0283844992518425,
+    0.07884909957647324,
+    1.0
+   ],
+   "metallic": 0.8610539436340332,
+   "roughness": 0.04449775442481041,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 1.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_BlackPlastic",
+   "source": "BlackPlastic",
+   "color": [
+    0.018401600420475006,
+    0.018401600420475006,
+    0.018401600420475006,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.9979614019393921,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_Livery",
+   "source": "Livery",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_TailLight",
+   "source": "TailLight",
+   "color": [
+    0.8000630140304565,
+    0.14142799377441406,
+    0.14142799377441406,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.9109964966773987,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    0.9700679779052734,
+    0.0,
+    0.004818385001271963
+   ],
+   "emissionStrength": 10.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_Aluminium",
+   "source": "Aluminium",
+   "color": [
+    0.4551289975643158,
+    0.4551289975643158,
+    0.4551289975643158,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.0,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_Glass_001",
+   "source": "Glass.001",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.7470178008079529,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.0,
+   "coat": 0.0,
+   "maps": {}
+  },
+  {
+   "name": "stockg2_Headlight",
+   "source": "Headlight",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.8211145401000977,
+   "alpha": 1.0,
+   "transmission": 0.0,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 10.0,
+   "coat": 0.0,
+   "maps": {}
+  }
+ ],
+ "min": [
+  -0.9349116086959839,
+  -2.45889949798584,
+  0.08451157063245773
+ ],
+ "max": [
+  0.9349116086959839,
+  2.54110050201416,
+  1.2341217994689941
+ ]
+}
