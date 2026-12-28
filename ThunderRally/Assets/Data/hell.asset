@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ba949a58e5e4456be5bf8c439bd0c1, type: 3}
+  m_Name: hell
+  m_EditorClassIdentifier: Assembly-CSharp::TR.TrackDefinition
+  id: hell
+  displayName: Hellfire Pass
+  sceneName: HellfirePass
+  tagline: The lava field
+  blurb: Black rock with fire in its cracks. Tight bends between the spires, and lava on every side.
+  preview: {fileID: 2800000, guid: 280309b1eec744ecb97d37335dcf3825, type: 3}
+  data: {fileID: 4900000, guid: 483267b25c7c8435fb7548a0b3b027b9, type: 3}
+  defaultLaps: 3
+  lengthKm: 2.9893303
+  weather: 11
+  haze: {r: 0.3, g: 0.14, b: 0.1, a: 0.1}
+  dust: {r: 0.14, g: 0.1, b: 0.1, a: 0.4}
+  spray: {r: 0, g: 0, b: 0, a: 0}

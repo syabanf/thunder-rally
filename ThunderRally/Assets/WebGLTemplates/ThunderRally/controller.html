@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080b11">
+<title>Thunder Rally Controller</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#080b11;color:#f5f6f8;font-family:system-ui,sans-serif}
+body{overflow:hidden;touch-action:manipulation}
+section{position:fixed;inset:0;display:none;padding:max(18px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+body[data-show=pair] #pair{display:flex}
+body[data-show=menu] #menu{display:block}
+body[data-show=drive] #drive{display:block}
+button{font:italic 900 19px system-ui,sans-serif;color:inherit;border:2px solid #ffffff59;background:#ffffff14;border-radius:6px;padding:0 20px;min-height:52px;touch-action:manipulation}
+button:active{background:#ffb400;color:#080b11}
+h1{margin:0;font-size:clamp(38px,9vmin,64px);line-height:.88;font-weight:900;font-style:italic;letter-spacing:-.03em}
+h1 span{display:block;color:#ffb400}
+
+#pair{flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:22px 56px;overflow:auto}
+#pair p{margin:12px 0 0;max-width:300px;line-height:1.4;color:#ffffffb0}
+form{display:flex;flex-direction:column;gap:12px;width:min(300px,100%)}
+#code{width:100%;height:84px;padding:0 0 0 .3em;border:2px solid #ffffff59;border-radius:6px;background:#ffffff14;color:#fff;text-align:center;font:900 48px ui-monospace,monospace;letter-spacing:.3em;user-select:text;-webkit-user-select:text}
+#code:focus{outline:none;border-color:#ffb400}
+#code::placeholder{color:#ffffff30}
+#go{background:#ffb400;border-color:#ffb400;color:#080b11}
+#note{margin:0;min-height:1.4em;max-width:none;color:#ffb400}
+#pair a{color:#ffffffb0;text-align:center;padding:10px}
+
+#menu{overflow:auto;touch-action:pan-y}
+#title{font:italic 900 26px system-ui,sans-serif;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.row b{width:100%;font-size:14px;color:#ffffffa0}
+.row button{flex:1 1 auto;max-width:360px}
+.row button.on{border-color:#ffb400;color:#ffb400}
+.row button.on:active{color:#080b11}
+.row button.main{background:#ffb400;border-color:#ffb400;color:#080b11}
+.row button.swatch{flex:0 0 56px;height:56px;border-radius:50%}
+.row button.swatch.on{border:4px solid #fff}
+
+.row:has(.main){position:sticky;bottom:0;margin:0;padding:10px 0;background:#080b11}
+
+#drive{touch-action:none}
+#stick{position:absolute;left:max(6vw,env(safe-area-inset-left));top:50%;width:min(38vw,300px);aspect-ratio:2;transform:translateY(-50%);border:3px solid #ffffff40;border-radius:999px;background:#ffffff0d;pointer-events:none}
+#stick::before,#stick::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border:solid #ffffff70;border-width:0 0 4px 4px;transform:rotate(45deg);left:22px}
+#stick::after{left:auto;right:22px;transform:rotate(225deg)}
+#knob{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;margin:-22% 0 0 -22%;border-radius:50%;background:#ffb400}
+.key{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;border:3px solid;border-radius:50%;background:#ffffff0d;font:italic 900 clamp(13px,4.4vmin,22px) system-ui,sans-serif;pointer-events:none}
+.key.held{background:#ffb400;border-color:#fff;color:#080b11}
+#drift{right:max(3vw,env(safe-area-inset-right));bottom:7vh;width:42vmin;height:42vmin;border-color:#ffb400}
+#nitro{right:max(5vw,env(safe-area-inset-right));top:12vh;width:32vmin;height:32vmin;border-color:#50d2ff}
+#item{right:calc(max(5vw,env(safe-area-inset-right)) + 38vmin);top:16vh;width:28vmin;height:28vmin;border-color:#ffffff59;color:#ffffff59}
+#item.ready{border-color:#fff;color:#fff}
+#brake{right:calc(max(3vw,env(safe-area-inset-right)) + 48vmin);bottom:8vh;width:28vmin;height:28vmin;border-color:#ff5a4a}
+#pause{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;font-style:normal}
+#turn{display:none;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#080b11;font-size:20px;font-weight:700}
+#turn i{width:58px;height:100px;border:5px solid #ffb400;border-radius:12px;animation:turn 2.4s ease-in-out infinite}
+@keyframes turn{0%,20%{transform:none}60%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait){body[data-show=drive] #turn{display:flex}}
+</style>
+</head>
+<body data-show="pair">
+<section id="pair">
+  <div><h1>THUNDER<span>RALLY</span></h1><p>Your phone is the controller. Open the game on a computer or TV and type the code from its title screen.</p></div>
+  <form>
+    <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000" aria-label="Code on the game screen">
+    <button id="go">CONNECT</button>
+    <p id="note" role="status"></p>
+    <a href="./?play">Play on this phone instead</a>
+  </form>
+</section>
+<section id="menu"><h2 id="title"></h2><div id="rows"></div></section>
+<section id="drive">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="key" id="nitro">NITRO</div><div class="key" id="item"></div><div class="key" id="brake">BRAKE</div><div class="key" id="drift">DRIFT</div>
+  <button id="pause">II</button>
+</section>
+<div id="turn"><i></i>Turn your phone sideways to drive</div>
+<script>
+const $ = id => document.getElementById(id);
+const KEYS = [["drift", 1], ["nitro", 2], ["item", 4], ["brake", 8]], REACH = 16;
+let ws, code = new URLSearchParams(location.search).get("code") ?? sessionStorage.code ?? "", paired = false, menu = 0;
+
+const show = page => { if (document.body.dataset.show !== page) { document.body.dataset.show = page; release(); } };
+const note = text => { $("note").textContent = text; };
+const send = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
+
+// Pairing. After a drop the phone keeps trying the code it last used.
+function pair() {
+  if (ws?.readyState === 1) return send({ t: "pair", code });
+  if (ws?.readyState === 0) return;
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.onopen = () => send({ t: "pair", code });
+  ws.onmessage = e => { const m = JSON.parse(e.data); on[m.t]?.(m); };
+  ws.onclose = () => lost("Connection lost. Trying again.");
+}
+function lost(text) {
+  const again = paired || sessionStorage.code === code;
+  paired = false;
+  show("pair");
+  note(text);
+  if (again) setTimeout(() => { if (!paired && sessionStorage.code) pair(); }, 2000);
+}
+function forget(text) { delete sessionStorage.code; paired = false; show("pair"); note(text); }
+
+const on = {
+  paired() { paired = true; sessionStorage.code = code; note("Connected. Waiting for the game."); document.activeElement?.blur(); awake(); },
+  gone() { lost("The game screen closed. Waiting for it to return."); },
+  taken() { forget("Another phone took over. Type the code to take it back."); },
+  err(m) { if (sessionStorage.code === code && !m.message.startsWith("Too")) lost(m.message); else forget(m.message); },
+  ui(m) {
+    if (!paired) return;
+    menu = m.n;
+    $("item").textContent = m.item || "ITEM";
+    $("item").classList.toggle("ready", !!m.item);
+    if (m.drive) return show("drive");
+    $("title").textContent = m.title;
+    $("rows").replaceChildren(...m.rows.map(row => {
+      const div = document.createElement("div");
+      div.className = "row";
+      if (row.label) div.append(Object.assign(document.createElement("b"), { textContent: row.label }));
+      div.append(...row.items.map(item => {
+        const b = document.createElement("button"), color = item.text.startsWith("#");
+        b.className = (item.on ? "on " : "") + (item.main ? "main " : "") + (color ? "swatch" : "");
+        if (color) { b.style.background = item.text; b.ariaLabel = "Kart color"; } else b.textContent = item.text;
+        b.onclick = () => { buzz(); send({ t: "pick", i: item.i, n: menu }); };
+        return b;
+      }));
+      return div;
+    }));
+    show("menu");
+  }
+};
+
+$("code").value = code;
+$("code").oninput = e => { e.target.value = e.target.value.replace(/\D/g, ""); if (e.target.value.length === 4) e.target.form.requestSubmit(); };
+document.forms[0].onsubmit = e => {
+  e.preventDefault();
+  code = $("code").value;
+  if (code.length !== 4) return note("The code has four digits.");
+  note("Connecting");
+  pair();
+};
+
+// Driving. Every finger is tracked, so one thumb can roll from DRIFT to NITRO.
+const fingers = new Map();
+let sent = "", queued = false;
+const buzz = () => navigator.vibrate?.(12);
+
+function read() {
+  let x = 0, b = 0;
+  for (const f of fingers.values()) {
+    if (f.steer) { x = Math.max(-1, Math.min(1, (f.x - f.from) / ($("stick").clientWidth * .36))); continue; }
+    for (const [id, bit] of KEYS) {
+      const r = $(id).getBoundingClientRect();
+      if (Math.hypot(f.x - r.x - r.width / 2, f.y - r.y - r.height / 2) < r.width / 2 + REACH) b |= bit;
+    }
+  }
+  $("knob").style.transform = `translateX(${x * 62}%)`;
+  for (const [id, bit] of KEYS) $(id).classList.toggle("held", !!(b & bit));
+  return { t: "pad", x: +(Math.sign(x) * Math.abs(x) ** 1.3).toFixed(3), b };
+}
+function push() {
+  const m = read(), text = JSON.stringify(m);
+  if (text === sent) return;
+  if (m.b & ~(sent ? JSON.parse(sent).b : 0)) buzz();
+  sent = text;
+  send(m);
+}
+function release() { fingers.clear(); push(); }
+
+const drive = $("drive");
+drive.onpointerdown = e => {
+  if (e.target === $("pause")) return;
+  fingers.set(e.pointerId, { steer: e.clientX < innerWidth * .46, from: e.clientX, x: e.clientX, y: e.clientY });
+  push();
+};
+drive.onpointermove = e => {
+  const f = fingers.get(e.pointerId);
+  if (!f) return;
+  f.x = e.clientX; f.y = e.clientY;
+  if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; push(); }); }
+};
+drive.onpointerup = drive.onpointercancel = e => { fingers.delete(e.pointerId); push(); };
+$("pause").onclick = () => { buzz(); send({ t: "pick", i: 0, n: menu }); };
+addEventListener("blur", release);
+addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("gesturestart", e => e.preventDefault());
+
+// Android hides the address bar and stays sideways. Safari on iPhone refuses both, and the page still works.
+addEventListener("touchend", () => { if (paired && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).then(() => screen.orientation.lock("landscape")).catch(() => {}); });
+const awake = () => navigator.wakeLock?.request("screen").catch(() => {});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && paired) awake(); });
+
+if (code.length === 4) { note("Connecting"); pair(); }
+</script>
+</body>
+</html>

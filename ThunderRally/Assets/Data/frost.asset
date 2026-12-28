@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ba949a58e5e4456be5bf8c439bd0c1, type: 3}
+  m_Name: frost
+  m_EditorClassIdentifier: Assembly-CSharp::TR.TrackDefinition
+  id: frost
+  displayName: Frostpine Rally
+  sceneName: FrostpineRally
+  tagline: Snow stage
+  blurb: Packed snow, icy ruts and a frozen lake. Look where you want to go and let the kart slide.
+  preview: {fileID: 2800000, guid: 9b414832b637f4c4f8c06539ea771d5a, type: 3}
+  data: {fileID: 4900000, guid: f35e37fb675af404188a4bc68e90b5b7, type: 3}
+  defaultLaps: 3
+  lengthKm: 2.9022107
+  weather: 9
+  haze: {r: 0.94, g: 0.97, b: 1, a: 0.07}
+  dust: {r: 0.95, g: 0.97, b: 1, a: 0.4}
+  spray: {r: 0.95, g: 0.97, b: 1, a: 0.34}

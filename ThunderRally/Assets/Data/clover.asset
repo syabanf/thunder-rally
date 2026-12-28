@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ba949a58e5e4456be5bf8c439bd0c1, type: 3}
+  m_Name: clover
+  m_EditorClassIdentifier: Assembly-CSharp::TR.TrackDefinition
+  id: clover
+  displayName: Clover Run
+  sceneName: CloverRun
+  tagline: Juniper Quick's farm
+  blurb: Five jumps on packed dirt between barns, windmills and carrots taller than your kart.
+  preview: {fileID: 2800000, guid: 8d043cfc8d0844718ad9bc12f7930443, type: 3}
+  data: {fileID: 4900000, guid: 9050e65dcf33e4b868547f08b041e2d1, type: 3}
+  defaultLaps: 3
+  lengthKm: 2.8107533
+  weather: 4
+  haze: {r: 0, g: 0, b: 0, a: 0}
+  dust: {r: 0.6, g: 0.45, b: 0.29, a: 0.3}
+  spray: {r: 0.86, g: 0.72, b: 0.54, a: 0.42}

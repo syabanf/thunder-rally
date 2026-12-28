@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01085dd3faf6e4d8c84328174fd72c4a, type: 3}
+  m_Name: rabbit
+  m_EditorClassIdentifier: Assembly-CSharp::TR.CarDefinition
+  id: rabbit
+  displayName: Juniper Quick
+  className: Acceleration
+  blurb: First off the line, every time. Recovers from a hit before you can laugh.
+  prefab: {fileID: 841341324081366630, guid: 568c8a74ac96e42af9cff559e551e984, type: 3}
+  display: {fileID: 1059625196255583840, guid: 1bdd9c1952eb0498382c49e0c1144b8d, type: 3}
+  engineLoop: {fileID: 8300000, guid: 1c1e6c126ec204e69944961a94c9dd3e, type: 3}
+  topSpeed: 44.5
+  acceleration: 18.5
+  grip: 33.5
+  nitroPower: 0.95
+  paint: {fileID: 2100000, guid: d1a3417440b27453c8d02b0ce69d818e, type: 2}
+  colors:
+  - {r: 0.78, g: 0.02, b: 0.03, a: 1}
+  - {r: 0.01, g: 0.16, b: 0.85, a: 1}
+  - {r: 0.28, g: 0.72, b: 0.02, a: 1}
+  - {r: 1, g: 0.33, b: 0, a: 1}
+  - {r: 0.3, g: 0.04, b: 0.65, a: 1}
+  - {r: 1, g: 0.72, b: 0.01, a: 1}
+  colorNames:
+  - Cherry
+  - Ocean
+  - Lime
+  - Mango
+  - Grape
+  - Lemon

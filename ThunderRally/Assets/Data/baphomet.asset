@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01085dd3faf6e4d8c84328174fd72c4a, type: 3}
+  m_Name: baphomet
+  m_EditorClassIdentifier: Assembly-CSharp::TR.CarDefinition
+  id: baphomet
+  displayName: Baphomet
+  className: Top speed
+  blurb: Eight open pipes behind a goat skull. Runs hottest on the long straights.
+  prefab: {fileID: 3075047675598002217, guid: 711fffbab069a42818312a517966d801, type: 3}
+  display: {fileID: 4501098343312299355, guid: 95155727fdb194312a7141b1e075b935, type: 3}
+  engineLoop: {fileID: 8300000, guid: 04cce001c2eaf43329c45011f6ebae12, type: 3}
+  topSpeed: 48.5
+  acceleration: 14
+  grip: 30.5
+  nitroPower: 1.05
+  paint: {fileID: 2100000, guid: f2f9b6e2ccd964ee7ab11b657686d9b0, type: 2}
+  colors:
+  - {r: 0.78, g: 0.02, b: 0.03, a: 1}
+  - {r: 0.01, g: 0.16, b: 0.85, a: 1}
+  - {r: 0.28, g: 0.72, b: 0.02, a: 1}
+  - {r: 1, g: 0.33, b: 0, a: 1}
+  - {r: 0.3, g: 0.04, b: 0.65, a: 1}
+  - {r: 1, g: 0.72, b: 0.01, a: 1}
+  colorNames:
+  - Cherry
+  - Ocean
+  - Lime
+  - Mango
+  - Grape
+  - Lemon

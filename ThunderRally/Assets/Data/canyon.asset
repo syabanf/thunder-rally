@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ba949a58e5e4456be5bf8c439bd0c1, type: 3}
+  m_Name: canyon
+  m_EditorClassIdentifier: Assembly-CSharp::TR.TrackDefinition
+  id: canyon
+  displayName: Redhorn Canyon
+  sceneName: RedhornCanyon
+  tagline: Brannoch's desert
+  blurb: The longest lap in the game. Hold top speed through stone arches and red mesas.
+  preview: {fileID: 2800000, guid: 69a677a63ae4a437f84ada6a5474537f, type: 3}
+  data: {fileID: 4900000, guid: 6c00bb7d1bbce4766b974f94c6a29a25, type: 3}
+  defaultLaps: 3
+  lengthKm: 3.85944
+  weather: 5
+  haze: {r: 0.88, g: 0.64, b: 0.45, a: 0.08}
+  dust: {r: 0.78, g: 0.5, b: 0.32, a: 0.36}
+  spray: {r: 0.92, g: 0.72, b: 0.54, a: 0.2}

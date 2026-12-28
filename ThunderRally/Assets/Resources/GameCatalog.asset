@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a145dd90ed9514b28bf39d67b57efe65, type: 3}
+  m_Name: GameCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::TR.GameCatalog
+  cars:
+  - {fileID: 11400000, guid: 74bc62aa405584e7da3841e087f41537, type: 2}
+  - {fileID: 11400000, guid: 101343da2fb3b40fa8c8fb67af5d0901, type: 2}
+  - {fileID: 11400000, guid: 033de38529a82404bbb328d2252f63e7, type: 2}
+  - {fileID: 11400000, guid: 0efe694ab6d614b2992a7642c6e77183, type: 2}
+  - {fileID: 11400000, guid: 970cdbdfd14594cd187c52e1b09b7fa6, type: 2}
+  - {fileID: 11400000, guid: c1eb4f464983248448596c6a59ffcaa3, type: 2}
+  - {fileID: 11400000, guid: de95ac253747f42cc9262af092f6065f, type: 2}
+  - {fileID: 11400000, guid: 9e90f9ddf183e43db85e2c25aa6fb516, type: 2}
+  - {fileID: 11400000, guid: 8f62a54f1a1e14e289ce6f729132e55a, type: 2}
+  - {fileID: 11400000, guid: 10ce0e47f12354afd88d07e655c25236, type: 2}
+  tracks:
+  - {fileID: 11400000, guid: 080a7ae5d79514cb193467a1231cdc64, type: 2}
+  - {fileID: 11400000, guid: 8f3cf74f46bbc44178bfe96abfd312cb, type: 2}
+  - {fileID: 11400000, guid: e77f797f5dcbe47029ff80175626917b, type: 2}
+  - {fileID: 11400000, guid: 7d87d983c0c4248aea968c1a35c0a789, type: 2}
+  - {fileID: 11400000, guid: 4ee763ace99fa4f5ab3f960d501593ac, type: 2}
+  - {fileID: 11400000, guid: 603a2c83fd9f74dac8a8ef272b9d0e25, type: 2}
+  - {fileID: 11400000, guid: 74447aaa841174b429a4816fb1d29198, type: 2}
+  - {fileID: 11400000, guid: 9d157c29df88f492e92c551f6e34ac72, type: 2}
+  - {fileID: 11400000, guid: e14a12a87facd44bf97202cec9242ea2, type: 2}
+  - {fileID: 11400000, guid: a0afd84fb6a944aa79ab36f9d320b329, type: 2}
+  - {fileID: 11400000, guid: 0bba1eb74aefa43c081fa4fb669f810e, type: 2}
+  - {fileID: 11400000, guid: c1f07d3fe23454cdaa1a1e3ce3cca399, type: 2}
+  smoke: {fileID: 2100000, guid: f19b9e7e264f14afc98ac538eacd1b89, type: 2}
+  additive: {fileID: 2100000, guid: 3e5ef978cf4ff44b29219fa2110fd466, type: 2}
+  skid: {fileID: 2100000, guid: 3023d1a23a99842bf9c7f7dd6f4c40e7, type: 2}
+  shield: {fileID: 2100000, guid: 1b580a067dc4243219a2d4baeb95a301, type: 2}
+  oil: {fileID: 2100000, guid: b6eac1a8a533547138bb6ae1684b3fc6, type: 2}
+  twister: {fileID: 2100000, guid: 58617284e5e3b4db280603a4d9dd5f78, type: 2}
+  boostPad: {fileID: 2100000, guid: 56cefd5a3d16e41ac86a7b480a9cb99c, type: 2}
+  leaf: {fileID: 2100000, guid: 292bd81aa7d874532a246768906fdb70, type: 2}
+  feather: {fileID: 2100000, guid: e98f2ede3c9474c92b5ecf29e95ade79, type: 2}
+  contact: {fileID: 2100000, guid: f3e4a029a7c9846b4855435405b301ac, type: 2}
+  itemBox: {fileID: 2747721619872719054, guid: 5d253b88f156d4c4f99b283ea750510e, type: 3}
+  rocket: {fileID: 7916956814055984940, guid: 1f5a8f9efedbc4033845fd9ac44f9a95, type: 3}
+  nut: {fileID: 962214167935391481, guid: 17b49cf9c077e40ebba546711d278b67, type: 3}
+  musicMenu: {fileID: 8300000, guid: 868dae01d27a84102a72649cc82bf1ae, type: 3}
+  musicRace: {fileID: 8300000, guid: 7715138bbee1146b9a041f238cde7cc5, type: 3}
+  skidLoop: {fileID: 8300000, guid: 77411b28e8a0a4b79b5629bf986016ff, type: 3}
+  nitroLoop: {fileID: 8300000, guid: 35da12884a78244da9d76a712a49de0f, type: 3}
+  windLoop: {fileID: 8300000, guid: 97139e928a9d84bf197fdc73f7700eea, type: 3}
+  crowdLoop: {fileID: 8300000, guid: 8f24a93486a4f45eea61d98013497b80, type: 3}
+  twisterLoop: {fileID: 8300000, guid: 943e5f8e7ddfb4b3cbfd257915201d2a, type: 3}
+  impact: {fileID: 8300000, guid: 51cf63332d775424682acf7b62151bdd, type: 3}
+  beepLow: {fileID: 8300000, guid: 0fd218d0784a14b90a655d969981f5e2, type: 3}
+  beepGo: {fileID: 8300000, guid: 370c7489afa2442a5a74e29819181cb9, type: 3}
+  uiMove: {fileID: 8300000, guid: 0c2b98371e58e440886571f02bd08a23, type: 3}
+  uiSelect: {fileID: 8300000, guid: 1416ab9fbb5a04b98a0dcde60529c5f9, type: 3}
+  pickup: {fileID: 8300000, guid: 85aa314a18a8b4283b51d3d636b7de27, type: 3}
+  shockwave: {fileID: 8300000, guid: 194fb743c04f943b8aa7a7fc58efa9e7, type: 3}
+  whoosh: {fileID: 8300000, guid: 7e24b44b516b841fc9c9a64884b33a7f, type: 3}

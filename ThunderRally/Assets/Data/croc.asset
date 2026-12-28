@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01085dd3faf6e4d8c84328174fd72c4a, type: 3}
+  m_Name: croc
+  m_EditorClassIdentifier: Assembly-CSharp::TR.CarDefinition
+  id: croc
+  displayName: Captain Bayou
+  className: Nitro
+  blurb: Runs swamp gas in the tank, and there is plenty of it.
+  prefab: {fileID: 6687575184347478134, guid: ee861bf335d304e9e974cf13516067b0, type: 3}
+  display: {fileID: 3128299864222230550, guid: d6ed2fa757f7d4ac4b6b7ed14b873190, type: 3}
+  engineLoop: {fileID: 8300000, guid: 04cce001c2eaf43329c45011f6ebae12, type: 3}
+  topSpeed: 47
+  acceleration: 14.5
+  grip: 31
+  nitroPower: 1.3
+  paint: {fileID: 2100000, guid: 1ba6357e3137d4034abdbd178cbe8374, type: 2}
+  colors:
+  - {r: 0.78, g: 0.02, b: 0.03, a: 1}
+  - {r: 0.01, g: 0.16, b: 0.85, a: 1}
+  - {r: 0.28, g: 0.72, b: 0.02, a: 1}
+  - {r: 1, g: 0.33, b: 0, a: 1}
+  - {r: 0.3, g: 0.04, b: 0.65, a: 1}
+  - {r: 1, g: 0.72, b: 0.01, a: 1}
+  colorNames:
+  - Cherry
+  - Ocean
+  - Lime
+  - Mango
+  - Grape
+  - Lemon

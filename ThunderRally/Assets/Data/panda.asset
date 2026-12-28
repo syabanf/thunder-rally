@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01085dd3faf6e4d8c84328174fd72c4a, type: 3}
+  m_Name: panda
+  m_EditorClassIdentifier: Assembly-CSharp::TR.CarDefinition
+  id: panda
+  displayName: Maple
+  className: All-rounder
+  blurb: Raised above a noodle shop, raced its delivery cart. Does everything well.
+  prefab: {fileID: 8871453000825507553, guid: c9abf116578914aaab3b522be3dad8d8, type: 3}
+  display: {fileID: 5952622292111972427, guid: c17bec48ae1c746da81f2e994f8faca1, type: 3}
+  engineLoop: {fileID: 8300000, guid: 1c1e6c126ec204e69944961a94c9dd3e, type: 3}
+  topSpeed: 46
+  acceleration: 16.5
+  grip: 33
+  nitroPower: 1
+  paint: {fileID: 2100000, guid: d3b21584c2f85452c8d1de218f31f762, type: 2}
+  colors:
+  - {r: 0.78, g: 0.02, b: 0.03, a: 1}
+  - {r: 0.01, g: 0.16, b: 0.85, a: 1}
+  - {r: 0.28, g: 0.72, b: 0.02, a: 1}
+  - {r: 1, g: 0.33, b: 0, a: 1}
+  - {r: 0.3, g: 0.04, b: 0.65, a: 1}
+  - {r: 1, g: 0.72, b: 0.01, a: 1}
+  colorNames:
+  - Cherry
+  - Ocean
+  - Lime
+  - Mango
+  - Grape
+  - Lemon
