@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+const mobile = /Android|iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const pages = location.hostname.endsWith(".github.io");      // GitHub Pages: files only, no game server
+// A phone opens as the controller for a game on another screen. "Play on this phone" and room links open the game.
+if (mobile && !pages && !/[?&](play|room=)/.test(location.search)) location.replace("controller.html" + location.search);
+</script>
+<title>Thunder Rally</title>
+<style>
+html,body{margin:0;height:100%;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#080b11;overflow:hidden;color:#f5f6f8;font-family:system-ui,sans-serif}
+#game{width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;outline:none;background:#080b11}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 9vh 7vw;background:#080b11;transition:opacity .4s}
+#load h1{margin:0;font-size:clamp(48px,10vw,150px);line-height:.86;font-weight:900;font-style:italic;letter-spacing:-.03em}
+#load h1 span{display:block;color:#ffb400;font-size:1.35em;margin-left:.2em}
+#track{width:min(560px,80vw);height:8px;margin-top:34px;background:#ffffff24;transform:skewX(-24deg)}
+#fill{width:0;height:100%;background:#ffb400;transition:width .2s}
+#note{margin:14px 0 0;color:#ffffffb0;min-height:1.4em}
+#turn{display:none;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#080b11;font-size:20px;font-weight:700}
+#turn i{width:58px;height:100px;border:5px solid #ffb400;border-radius:12px;animation:turn 2.4s ease-in-out infinite}
+@keyframes turn{0%,20%{transform:none}60%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait){.mobile #turn{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="load"><h1>THUNDER<span>RALLY</span></h1><div id="track"><div id="fill"></div></div><p id="note">Loading</p></div>
+<div id="turn"><i></i>Turn your phone sideways to race</div>
+<script src="Build/Web.loader.js"></script>
+<script>
+// Unity suspends WebAssembly inside touch events, which Chrome refuses. Without this API it takes its synchronous path.
+delete WebAssembly.promising;
+delete WebAssembly.Suspending;
+const $ = id => document.getElementById(id);
+if (mobile) {
+  document.body.classList.add("mobile");
+  // Android hides the address bar and stays sideways. Safari on iPhone refuses, and the game runs in the page.
+  addEventListener("touchend", () => document.documentElement.requestFullscreen?.({ navigationUI: "hide" })
+    .then(() => screen.orientation.lock("landscape")).catch(() => {}), { once: true });
+}
+const webgl = document.createElement("canvas").getContext("webgl2");
+const phoneData = mobile && webgl?.getExtension("WEBGL_compressed_texture_astc");
+// pages/sw.js unpacks the game files there. It has to be in charge of this page before the first download.
+const unpacker = !pages ? Promise.resolve() : new Promise(ready => {
+  const worker = navigator.serviceWorker;
+  if (worker.controller) ready();
+  worker.addEventListener("controllerchange", ready, { once: true });
+  worker.register("sw.js").then(() => worker.ready).then(r => r.active.postMessage("claim"));
+});
+const fail = text => { $("load").style.display = "flex"; $("note").textContent = text; };
+if (!webgl) fail("This game needs WebGL 2. Open it in a current version of Chrome, Edge, Firefox or Safari.");
+else unpacker.then(() => createUnityInstance($("game"), {
+  dataUrl: "Build/" + (phoneData ? "Web.data.br".replace(/^[^.]*/, "Phone") : "Web.data.br"),
+  frameworkUrl: "Build/Web.framework.js.br",
+  codeUrl: "Build/Web.wasm.br",
+  streamingAssetsUrl: phoneData ? "StreamingAssets/phone" : "StreamingAssets",
+  companyName: "Thunder Rally",
+  productName: "Thunder Rally",
+  productVersion: "0.1.0",
+  devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+}, p => { $("fill").style.width = p * 100 + "%"; })).then(unity => {
+  window.unity = unity;
+  $("load").style.opacity = 0;
+  setTimeout(() => $("load").style.display = "none", 420);
+  $("game").focus();
+}).catch(e => fail("The game could not start: " + e));
+</script>
+</body>
+</html>
