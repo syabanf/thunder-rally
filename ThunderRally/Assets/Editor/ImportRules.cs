@@ -45,6 +45,7 @@ namespace TR.EditorTools
             {
                 t.sRGBTexture = false;
                 t.maxTextureSize = 1024;
+                t.crunchedCompression = !In("Art/Cars");
             }
             else if (n.Contains("_nor_gl") || n.Contains("_Rough"))   // read as plain data by the track shaders
             {

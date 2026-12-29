@@ -39,6 +39,14 @@ Material:
         m_Texture: {fileID: 2800000, guid: 59aa59dd29b9a4bd8a59d4aacfc875f3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _RockRough:
+        m_Texture: {fileID: 2800000, guid: 8805816888d7842908893028bf20fd41, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoughMap:
+        m_Texture: {fileID: 2800000, guid: 2d03a6b653e534158b224a2886fdd77a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _GlowEdge: -160

@@ -36,7 +36,7 @@ namespace TR.EditorTools
         }
 
         public static Material Lit(string name, Color color, float metallic, float smoothness, Action<Material> more = null) =>
-            Mat(name, "Universal Render Pipeline/Lit", m =>
+            Mat(name, "TR/Lit", m =>
             {
                 m.SetColor("_BaseColor", color);
                 m.SetFloat("_Metallic", metallic);
@@ -121,6 +121,85 @@ namespace TR.EditorTools
             });
         }
 
+        /// Seamless 3D noise for the clouds. R: puffs that run together, G: small round cells that eat into their edges.
+        public static Texture3D CloudNoise()
+        {
+            const string path = "Assets/Art/Fx/CloudNoise.asset";
+            const int size = 64;
+            var t = AssetDatabase.LoadAssetAtPath<Texture3D>(path);
+            if (t) return t;
+            var random = new System.Random(11);
+            float[] Cells(int n)       // 1 at scattered points, 0 far from them
+            {
+                Vector3[] spots = Enumerable.Range(0, n * n * n).Select(_ => new Vector3((float)random.NextDouble(), (float)random.NextDouble(), (float)random.NextDouble())).ToArray();
+                return Grid((x, y, z) =>
+                {
+                    var p = new Vector3(x, y, z) * n;
+                    int cx = (int)p.x, cy = (int)p.y, cz = (int)p.z;
+                    float near = 9;
+                    for (int k = -1; k <= 1; k++)
+                        for (int j = -1; j <= 1; j++)
+                            for (int i = -1; i <= 1; i++)
+                                near = Mathf.Min(near, (new Vector3(cx + i, cy + j, cz + k) + spots[(cx + i + n) % n + n * ((cy + j + n) % n + n * ((cz + k + n) % n))] - p).sqrMagnitude);
+                    return 1 - Mathf.Min(1, Mathf.Sqrt(near));
+                });
+            }
+            float[] Smooth(int n)
+            {
+                float[] v = Enumerable.Range(0, n * n * n).Select(_ => (float)random.NextDouble()).ToArray();
+                float At(int x, int y, int z) => v[x % n + n * (y % n + n * (z % n))];
+                return Grid((x, y, z) =>
+                {
+                    x *= n; y *= n; z *= n;
+                    int i = (int)x, j = (int)y, k = (int)z;
+                    float a = Mathf.SmoothStep(0, 1, x - i), b = Mathf.SmoothStep(0, 1, y - j), c = Mathf.SmoothStep(0, 1, z - k);
+                    float Plane(int h) => Mathf.Lerp(Mathf.Lerp(At(i, j, h), At(i + 1, j, h), a), Mathf.Lerp(At(i, j + 1, h), At(i + 1, j + 1, h), a), b);
+                    return Mathf.Lerp(Plane(k), Plane(k + 1), c);
+                });
+            }
+            float[] Grid(Func<float, float, float, float> value)
+            {
+                var all = new float[size * size * size];
+                for (int i = 0; i < all.Length; i++) all[i] = value((i % size + .5f) / size, (i / size % size + .5f) / size, (i / size / size + .5f) / size);
+                return all;
+            }
+            float[] Even(float[] v)     // stretched to fill 0 to 1
+            {
+                float[] sorted = v.OrderBy(x => x).ToArray();
+                float low = sorted[v.Length / 100], high = sorted[v.Length * 99 / 100];
+                return v.Select(x => Mathf.InverseLerp(low, high, x)).ToArray();
+            }
+            float[] s1 = Smooth(4), s2 = Smooth(8), s3 = Smooth(16), c1 = Cells(4), c2 = Cells(8), c3 = Cells(16);
+            float[] puffs = Even(s1.Select((s, i) => s * .5f + s2[i] * .25f + s3[i] * .1f + c1[i] * .55f + c2[i] * .25f).ToArray());
+            float[] edges = Even(c1.Select((c, i) => c * .5f + c2[i] * .35f + c3[i] * .25f).ToArray());
+            t = new Texture3D(size, size, size, UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8_UNorm, UnityEngine.Experimental.Rendering.TextureCreationFlags.None) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear };
+            t.SetPixelData(puffs.SelectMany((p, i) => new[] { (byte)(p * 255), (byte)(edges[i] * 255) }).ToArray(), 0);
+            t.Apply(false, true);
+            AssetDatabase.CreateAsset(t, path);
+            return t;
+        }
+
+        /// Relief and gloss of a scanned surface for a plain Lit material. URP reads metal from R and smoothness from A.
+        static void Scanned(Material m, string surface, bool metal = false)
+        {
+            string Find(string map) => Directory.GetFiles("Assets/Art/Surfaces", $"{surface}_{map}_*k.jpg").Single();
+            string path = $"Assets/Art/Surfaces/{surface}_{(metal ? "metal" : "plain")}_metallicRoughness.png";
+            if (!File.Exists(path))
+            {
+                var rough = new Texture2D(2, 2);
+                rough.LoadImage(File.ReadAllBytes(Find("Rough")));
+                const int size = 512;
+                var packed = new Texture2D(size, size, TextureFormat.RGBA32, false);
+                float r = metal ? 1 : 0;
+                for (int y = 0; y < size; y++)
+                    for (int x = 0; x < size; x++) packed.SetPixel(x, y, new Color(r, r, r, 1 - rough.GetPixelBilinear((x + .5f) / size, (y + .5f) / size).r));
+                File.WriteAllBytes(path, packed.EncodeToPNG());
+                AssetDatabase.ImportAsset(path);
+            }
+            m.SetTexture("_BumpMap", Load<Texture2D>(Find("nor_gl")));
+            m.SetTexture("_MetallicGlossMap", Load<Texture2D>(path));
+        }
+
         static Material Particle(string name, Texture tex, Color color, bool additive) =>
             Mat(name, "Universal Render Pipeline/Particles/Unlit", m =>
             {
@@ -192,11 +271,10 @@ namespace TR.EditorTools
         {
             Texture2D T(string n) => Tex("Track/Textures/" + n + ".png");
             Texture2D S(string n) => Tex("Surfaces/" + n + ".jpg");
-            const string wall = "concrete_wall_001_";
             void Rock(Material m, string ground, float slopeStart, float slopeEnd)
             {
-                m.SetTexture("_BaseMap", S(ground + "_Diffuse_2k")); m.SetTexture("_NormalMap", S(ground + "_nor_gl_2k"));
-                m.SetTexture("_RockMap", S(look.cliff + "_Diffuse_2k")); m.SetTexture("_RockNormal", S(look.cliff + "_nor_gl_2k"));
+                m.SetTexture("_BaseMap", S(ground + "_Diffuse_2k")); m.SetTexture("_NormalMap", S(ground + "_nor_gl_2k")); m.SetTexture("_RoughMap", S(ground + "_Rough_2k"));
+                m.SetTexture("_RockMap", S(look.cliff + "_Diffuse_2k")); m.SetTexture("_RockNormal", S(look.cliff + "_nor_gl_2k")); m.SetTexture("_RockRough", S(look.cliff + "_Rough_2k"));
                 bool paved = ground == look.verge;
                 m.SetColor("_TintA", paved ? Color.white : look.grassA); m.SetColor("_TintB", paved ? Color.white : look.grassB); m.SetColor("_RockTint", look.rock);
                 m.SetFloat("_SlopeStart", slopeStart); m.SetFloat("_SlopeEnd", slopeEnd); m.SetFloat("_Snow", look.snow ? 1 : 0);
@@ -228,14 +306,15 @@ namespace TR.EditorTools
                 case "Lava": return Mat(slot, "TR/Sea", m => { m.SetColor("_Color", new Color(.045f, .03f, .028f)); m.SetFloat("_Lava", 1); m.renderQueue = 2010; });
                 case "Flame": return Mat(slot, "TR/Flame", m => m.enableInstancing = true);
                 case "SoulGlass": return Lit(slot, Color.white, 0, .5f, m => { Emit(m, new Color(.35f, 1f, .92f) * 5f); m.enableInstancing = true; });
-                case "Marble": return Lit(slot, new Color(1.12f, 1.1f, 1.06f), 0, .55f, m =>
+                case "Marble": return Lit(slot, new Color(1.12f, 1.1f, 1.06f), 0, .9f, m =>
                 {
+                    Scanned(m, "marble_01");
                     m.SetTexture("_BaseMap", S("marble_01_Diffuse_2k"));
                     m.enableInstancing = true;
                 });
-                case "Gold": return Lit(slot, new Color(1f, .68f, .24f), 1, .78f, m => m.enableInstancing = true);
-                case "Iron": return Lit(slot, new Color(.055f, .05f, .05f), .7f, .45f, m => m.enableInstancing = true);
-                case "Obsidian": return Lit(slot, new Color(.035f, .03f, .035f), .1f, .8f);
+                case "Gold": return Lit(slot, new Color(1f, .68f, .24f), 1, 1.1f, m => { Scanned(m, "marble_01", true); m.SetFloat("_BumpScale", .5f); m.enableInstancing = true; });
+                case "Iron": return Lit(slot, new Color(.12f, .11f, .11f), 1, 1, m => { Scanned(m, "concrete_wall_001", true); m.enableInstancing = true; });
+                case "Obsidian": return Lit(slot, new Color(.035f, .03f, .035f), 0, 1.6f, m => Scanned(m, "dark_rock_02"));
                 case "Bone": return Lit(slot, new Color(.74f, .66f, .5f), 0, .3f);
                 case "Horn": return Lit(slot, new Color(.1f, .075f, .055f), 0, .45f);
                 case "KerbBlack": return Lit(slot, Color.white, 0, .3f, m => m.SetTexture("_BaseMap", T("kerb_black")));
@@ -244,7 +323,7 @@ namespace TR.EditorTools
                 case "TrunkWhite": return Lit(slot, new Color(.82f, .82f, .78f), 0, .1f, m => m.enableInstancing = true);
                 case "PaintOrange": return Lit(slot, new Color(1f, .25f, .02f), 0, .4f, m => m.enableInstancing = true);
                 case "RoadSign": return Lit(slot, Color.white, 0, .5f, m => { m.SetTexture("_BaseMap", T("roadsign")); Emit(m, Color.white * .12f, T("roadsign")); });
-                case "Timber": return Lit(slot, new Color(1.5f, 1.35f, 1.2f), 0, .2f, m => { m.SetTexture("_BaseMap", S("weathered_planks_Diffuse_2k")); m.SetFloat("_Cull", 0); });
+                case "Timber": return Lit(slot, new Color(1.5f, 1.35f, 1.2f), 0, .8f, m => { Scanned(m, "weathered_planks"); m.SetTexture("_BaseMap", S("weathered_planks_Diffuse_2k")); m.SetFloat("_Cull", 0); });
                 case "WindowWarm" or "WindowCool" or "Glass002" when look.day:      // glass by day, with a lamp on behind a few panes
                     return Lit($"{slot}_Day", new Color(.10f, .15f, .2f), .55f, .93f, m => Emit(m, slot == "WindowWarm" ? new Color(.16f, .09f, .04f) : Color.black));
                 case "WindowWarm": return Lit(slot, Color.black, 0, .5f, m => Emit(m, new Color(1f, .72f, .38f) * 1.5f));
@@ -255,7 +334,7 @@ namespace TR.EditorTools
                 case "Kerb": return Lit(slot, Color.white, 0, .35f, m => m.SetTexture("_BaseMap", T("kerb")));
                 case "Fence": return Lit(slot, new Color(.5f, .53f, .57f), 0, .15f, m => { m.SetTexture("_BaseMap", T("fence")); Transparent(m); m.SetFloat("_Cull", 0); });
                 case "Rail": return Lit(slot, new Color(.62f, .64f, .67f), .85f, .55f, m => m.SetFloat("_Cull", 0));
-                case "Concrete": return Lit(slot, Color.white, 0, .22f, m => m.SetTexture("_BaseMap", S(wall + "Diffuse_1k")));
+                case "Concrete": return Lit(slot, Color.white, 0, .8f, m => { Scanned(m, "concrete_wall_001"); m.SetTexture("_BaseMap", S("concrete_wall_001_Diffuse_1k")); });
                 case "Palette": return Lit(slot, Color.white, .05f, .38f, m => m.SetTexture("_BaseMap", T("palette")));
                 case "Banner": return Lit(slot, Color.white, 0, .3f, m => m.SetTexture("_BaseMap", T("banner")));
                 case "RampTop": return Lit(slot, Color.white, .1f, .4f, m => { m.SetTexture("_BaseMap", T("ramp")); Emit(m, Color.white * .5f, T("ramp")); });
@@ -293,10 +372,12 @@ namespace TR.EditorTools
             if (slot.Contains("Boulder") && hot) { slot = burnt + slot; tint = scorched; }
             if (slot.StartsWith("Angel") || slot.StartsWith("Engel")) tint = new Color(2.5f, 2.4f, 2.25f);      // weathered stone, cleaned
             bool gilt = slot.StartsWith("Gilded");
-            return Lit(slot, tint, gilt ? .85f : 0, gilt ? .7f : leaves ? .04f : .25f, m =>
+            Texture2D gloss = gilt || slot.StartsWith("Lavarock") ? null : Theme("metallicRoughness");
+            return Lit(slot, tint, gilt ? .85f : 0, gloss ? .9f : gilt ? .7f : leaves ? .04f : .25f, m =>
             {
                 m.SetTexture("_BaseMap", color);
                 m.SetTexture("_BumpMap", normal);
+                m.SetTexture("_MetallicGlossMap", gloss);
                 if (leaves) { Clip(m, true); m.SetFloat("_SpecularHighlights", 0); m.SetFloat("_EnvironmentReflections", 0); }
                 if (slot.EndsWith("_soft")) Transparent(m);
                 if (slot.EndsWith("_glow")) Emit(m, Color.white * 1.5f, Theme("emission"));
@@ -331,7 +412,11 @@ namespace TR.EditorTools
         public float puddles, rays = .5f, exposure = .2f, contrast = 12, saturation = 26, mirrorHeight, cloudSize = 420;
         public float glowEdge = 1e5f;    // glow: light of the lava on the ground, only where world x is below glowEdge. ember: hot cracks in the road
         public Vector3 mirrorArea;       // centre x and z, reach; reach 0 reflects everywhere
-        public Color grade = Color.white;
+        public Color grade = Color.white, shadows = Color.white, highlights = Color.white;     // colour grading: over everything, in the dark parts, in the bright parts
+        public float warmth;             // white balance, below 0 is colder
+        public float airHeight = 420, airBlue = .6f, glare = .022f;      // metres until the air is thin, how much more blue light it scatters than red, strength of the glow round the sun
+        public float cover = .45f, cloudBase = 900, cloudDepth = 800, cloudSun = .62f, cloudSky = .8f;     // volumetric clouds; cover 0 leaves them out
+        public Color cloudBelow = new(.55f, .56f, .6f);
         public Weather weather;
         public Color haze, dust = new(.45f, .38f, .26f, .32f), spray;       // see TrackDefinition
         public bool day, snow, burnt, blossom, mirror, leafShade, dashes, pattern, boards;   // pattern: paving that must not blend with itself. boards: laid across the road

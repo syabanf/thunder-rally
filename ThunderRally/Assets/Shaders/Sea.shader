@@ -71,7 +71,7 @@ Shader "TR/Sea"
                 half alpha;
                 half3 c = _Lava > 0 ? Lava(i.positionWS, i.uv.x, alpha) : Clouds(i.positionWS, normalize(i.normalWS), i.uv.x, alpha);
                 clip(alpha - .01);
-                return half4(BlendDistanceFog(c, i.positionCS), alpha);
+                return half4(Aerial(c, i.positionWS, i.positionCS), alpha);
             }
             ENDHLSL
         }

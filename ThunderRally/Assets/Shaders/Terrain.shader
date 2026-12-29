@@ -7,6 +7,8 @@ Shader "TR/Terrain"
         [NoScaleOffset] _NormalMap("Grass Normal", 2D) = "bump" {}
         [NoScaleOffset] _RockMap("Rock", 2D) = "gray" {}
         [NoScaleOffset] _RockNormal("Rock Normal", 2D) = "bump" {}
+        [NoScaleOffset] _RoughMap("Grass Roughness", 2D) = "gray" {}
+        [NoScaleOffset] _RockRough("Rock Roughness", 2D) = "gray" {}
         _TintA("Grass Tint A", Color) = (1,1,1,1)
         _TintB("Grass Tint B", Color) = (1,1,1,1)
         _RockTint("Rock Tint", Color) = (1,1,1,1)
@@ -22,7 +24,7 @@ Shader "TR/Terrain"
         HLSLINCLUDE
         #include "Assets/Shaders/TRLit.hlsl"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
-        TEXTURE2D(_NormalMap); TEXTURE2D(_RockMap); TEXTURE2D(_RockNormal);
+        TEXTURE2D(_NormalMap); TEXTURE2D(_RockMap); TEXTURE2D(_RockNormal); TEXTURE2D(_RoughMap); TEXTURE2D(_RockRough);
         CBUFFER_START(UnityPerMaterial)
         float4 _BaseMap_ST; half4 _TintA, _TintB, _RockTint; half _SlopeStart, _SlopeEnd, _Snow; half4 _Glow; float _GlowEdge;
         CBUFFER_END
@@ -52,7 +54,8 @@ Shader "TR/Terrain"
             TRSurface o;
             o.albedo = lerp(grass, rock, k);
             o.normalWS = normalize(lerp(half3(gn.x, 0, gn.y) + n * gn.z, rn, k));
-            o.smoothness = lerp(.12, .24, k);
+            half rockRough = SAMPLE_TEXTURE2D(_RockRough, sampler_BaseMap, r.zy).r * w.x + SAMPLE_TEXTURE2D(_RockRough, sampler_BaseMap, r.xz).r * w.y + SAMPLE_TEXTURE2D(_RockRough, sampler_BaseMap, r.xy).r * w.z;
+            o.smoothness = lerp((1 - SAMPLE_TEXTURE2D(_RoughMap, sampler_BaseMap, g1).r) * .7, (1 - rockRough) * .9, k) * (1 - .4 * far);
             o.occlusion = lerp(.92, saturate(.35 + Luminance(rock) * 2.4), k);
             o.emission = _Snow > 0 ? SnowLight(p, o.normalWS) * (1 - k) : 0;
             if (_Glow.r > 0)    // red light that climbs the rocks from the lava at height 0

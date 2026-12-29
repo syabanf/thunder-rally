@@ -20,6 +20,7 @@ namespace TR.EditorTools
                 blurb = "Wide, steep and flat out. Sit in the slipstream, then pull out past the grandstands.",
                 look = new TrackLook
                 {
+                    cover = .42f, shadows = new Color(.96f, .99f, 1.06f), highlights = new Color(1.03f, 1.01f, .97f),
                     id = "bowl", sky = "autumn_field", toSun = new Vector2(.705f, -.517f), skyExposure = 1.3f, sunPitch = 34, sunIntensity = 2.7f, sun = new Color(1f, .93f, .83f), dashes = false,
                     road = new Color(1.2f, 1.24f, 1.34f), grassA = new Color(.5f, .95f, .38f), grassB = new Color(.88f, 1.02f, .48f), rock = new Color(.8f, .74f, .68f),
                     fog = new Color(.58f, .78f, .98f), fogDensity = .00085f,
@@ -33,6 +34,7 @@ namespace TR.EditorTools
                 blurb = "Fast forest sweepers, a tunnel of pines and a drop back to the valley at first light.",
                 look = new TrackLook
                 {
+                    cover = .5f, cloudBase = 700, cloudBelow = new Color(.62f, .5f, .5f), airBlue = .4f, warmth = 6, shadows = new Color(.95f, .98f, 1.08f), highlights = new Color(1.06f, 1f, .92f),
                     id = "ridge", sky = "spruit_sunrise", toSun = new Vector2(.804f, -.578f), skyExposure = 1.2f, sunPitch = 24, sunIntensity = 3f, sun = new Color(1f, .82f, .62f), dashes = true,
                     road = new Color(1.1f, 1.14f, 1.27f), grassA = new Color(.4f, .85f, .42f), grassB = new Color(.86f, .95f, .46f), rock = new Color(1.25f, 1.2f, 1.2f),
                     fog = new Color(.95f, .76f, .66f), fogDensity = .0014f,
@@ -46,6 +48,7 @@ namespace TR.EditorTools
                 blurb = "Cobbled lanes past lit shopfronts, then up through red maples and four great gates.",
                 look = new TrackLook
                 {
+                    cover = .5f, cloudBelow = new Color(.45f, .3f, .4f), airBlue = .3f, cloudSun = .4f, shadows = new Color(.96f, .95f, 1.08f), highlights = new Color(1.05f, .99f, .97f),
                     id = "lantern", sky = "qwantani_dusk_2_puresky", toSun = new Vector2(.776f, -.63f), skyExposure = .95f, sunPitch = 22, sunIntensity = 1.9f, sun = new Color(1f, .62f, .5f),
                     surface = "cobblestone_floor_03", pattern = true, markings = .55f, gloss = .5f, ground = "forest_leaves_03", lamp = new Color(2.6f, 1.6f, .75f),
                     road = new Color(.95f, .92f, 1f), grassA = new Color(1.5f, .85f, .55f), grassB = new Color(1.1f, 1f, .7f), rock = new Color(.8f, .74f, .82f),
@@ -60,6 +63,7 @@ namespace TR.EditorTools
                 blurb = "Five jumps on packed dirt between barns, windmills and carrots taller than your kart.",
                 look = new TrackLook
                 {
+                    cover = .4f, shadows = new Color(.97f, 1f, 1.04f), highlights = new Color(1.03f, 1.02f, .95f),
                     id = "clover", sky = "kloofendal_48d_partly_cloudy_puresky", toSun = new Vector2(.827f, -.563f), skyExposure = 1.35f, sunPitch = 44, sunIntensity = 2.7f, sun = new Color(1f, .95f, .86f),
                     surface = "dirt_floor", markings = .5f, gloss = .15f,
                     road = new Color(.92f, .88f, .82f), grassA = new Color(.5f, .92f, .4f), grassB = new Color(.82f, .98f, .5f), rock = new Color(.9f, .85f, .78f),
@@ -74,6 +78,7 @@ namespace TR.EditorTools
                 blurb = "The longest lap in the game. Hold top speed through stone arches and red mesas.",
                 look = new TrackLook
                 {
+                    cover = .36f, airBlue = .8f, shadows = new Color(.92f, 1f, 1.1f), highlights = new Color(1.06f, 1f, .91f),
                     id = "canyon", sky = "kloofendal_43d_clear_puresky", toSun = new Vector2(.807f, -.59f), skyExposure = 1.3f, sunPitch = 38, sunIntensity = 3f, sun = new Color(1f, .9f, .74f), dashes = true,
                     ground = "dirt_floor", cliff = "cliff_side",
                     road = new Color(1.22f, 1.16f, 1.12f), grassA = new Color(.95f, .68f, .54f), grassB = new Color(1.04f, .84f, .68f), rock = new Color(1.35f, 1.02f, .9f),
@@ -88,6 +93,7 @@ namespace TR.EditorTools
                 blurb = "Wet streets, tight blocks and patrol cars on the corners. Brake late under the lamps.",
                 look = new TrackLook
                 {
+                    cover = .66f, cloudSun = .14f, cloudSky = .12f, cloudBelow = new Color(.34f, .25f, .22f), glare = .006f, warmth = -3, shadows = new Color(.95f, .99f, 1.07f), highlights = new Color(1.05f, 1f, .94f),
                     id = "precinct", sky = "qwantani_night_puresky", toSun = new Vector2(.934f, -.356f), skyExposure = .45f, skyTint = new Color(.34f, .44f, .72f), sunPitch = 48, sunIntensity = 1.3f, sun = new Color(.62f, .74f, 1f), dashes = true,
                     gloss = .95f, ground = "concrete_pavement", lamp = new Color(5f, 3.8f, 2.4f),
                     road = new Color(.85f, .9f, 1.05f), grassA = new Color(.72f, .74f, .82f), grassB = new Color(.6f, .62f, .7f), rock = new Color(.5f, .5f, .55f),
@@ -102,10 +108,11 @@ namespace TR.EditorTools
                 blurb = "A boardwalk through flooded cypress. Three ramps, no straight long enough to rest on.",
                 look = new TrackLook
                 {
+                    cover = .42f, cloudBelow = new Color(.66f, .58f, .58f), airHeight = 160, airBlue = .3f, glare = .012f, cloudSun = .55f, cloudSky = .8f, shadows = new Color(.96f, 1.02f, 1f), highlights = new Color(1.04f, 1f, .95f),
                     id = "bayou", sky = "belfast_sunset_puresky", toSun = new Vector2(.791f, -.612f), skyExposure = .75f, sunPitch = 26, sunIntensity = 2.6f, sun = new Color(1f, .8f, .52f),
                     surface = "weathered_planks", pattern = true, boards = true, markings = .45f, gloss = .4f, ground = "brown_mud_leaves_01", water = new Color(.1f, .15f, .075f),
                     road = new Color(1.5f, 1.5f, 1.5f), grassA = new Color(.75f, .95f, .5f), grassB = new Color(.9f, .85f, .6f), rock = new Color(.7f, .72f, .6f),
-                    fog = new Color(.66f, .66f, .46f), fogDensity = .0036f, reflections = .5f,
+                    fog = new Color(.7f, .66f, .56f), fogDensity = .0036f, reflections = .5f,
                     weather = Weather.Fireflies, haze = new Color(.8f, .8f, .62f, .09f), dust = new Color(.3f, .24f, .14f, .36f), leafShade = true, cloudSize = 150, mirror = true, rays = .4f,
                     ambientSky = new Color(.74f, .82f, .76f), ambientMid = new Color(.8f, .78f, .58f), ambientGround = new Color(.34f, .38f, .25f)
                 }
@@ -116,6 +123,7 @@ namespace TR.EditorTools
                 blurb = "Flat out beside the flyover after the rain, then back through the warungs under the power lines.",
                 look = new TrackLook
                 {
+                    cover = .42f, cloudBelow = new Color(.65f, .46f, .38f), airBlue = .4f, glare = .034f, warmth = 4, shadows = new Color(.94f, .98f, 1.1f), highlights = new Color(1.06f, 1f, .92f),
                     id = "senja", sky = "qwantani_late_afternoon_puresky", toSun = new Vector2(.807f, -.59f), skyExposure = 1.15f, sunPitch = 21, sunIntensity = 2.7f, sun = new Color(1f, .79f, .55f), dashes = true, day = true,
                     verge = "concrete_pavement", puddles = 1, mirror = true, gloss = .45f,
                     road = new Color(1f, 1f, 1.04f), grassA = new Color(.6f, .92f, .4f), grassB = new Color(.92f, 1f, .5f), rock = new Color(.7f, .68f, .64f),
@@ -130,6 +138,7 @@ namespace TR.EditorTools
                 blurb = "Packed snow, icy ruts and a frozen lake. Look where you want to go and let the kart slide.",
                 look = new TrackLook
                 {
+                    cover = .46f, warmth = -5, shadows = new Color(.93f, .99f, 1.1f), highlights = new Color(1.04f, 1f, .95f),
                     id = "frost", sky = "drakensberg_solitary_mountain_puresky", toSun = new Vector2(.807f, -.59f), skyExposure = 1.25f, sunPitch = 23, sunIntensity = 2.5f, sun = new Color(1f, .87f, .72f),
                     surface = "snow_01", ground = "snow_02", cliff = "marble_cliff_06", snow = true, markings = 0, gloss = .3f, water = new Color(.05f, .13f, .17f),
                     road = new Color(1f, 1f, 1f), grassA = new Color(.92f, .96f, 1.04f), grassB = new Color(1.02f, 1.02f, 1.02f), rock = new Color(.62f, .62f, .68f),
@@ -145,6 +154,7 @@ namespace TR.EditorTools
                 blurb = "Marble and gold above a sea of clouds. Long sweepers past temples, with a quiet drop on both sides.",
                 look = new TrackLook
                 {
+                    cover = .42f, cloudBase = 700, cloudDepth = 1300, cloudSky = 1.15f, cloudBelow = new Color(.86f, .84f, .9f), shadows = new Color(.98f, .97f, 1.07f), highlights = new Color(1.06f, 1.02f, .93f),
                     id = "heaven", blossom = true, sky = "evening_road_01_puresky", toSun = new Vector2(.919f, -.395f), skyExposure = .88f, sunPitch = 30, sunIntensity = 2.7f, sun = new Color(1f, .87f, .68f),
                     surface = "floor_tiles_06", pattern = true, markings = .12f, gloss = .75f, verge = "marble_01", water = new Color(1f, .97f, .92f), waterShade = new Color(.62f, .7f, .88f),
                     road = new Color(1.7f, 1.66f, 1.6f), grassA = new Color(.62f, 1.05f, .5f), grassB = new Color(1f, 1.1f, .62f), rock = new Color(1.35f, 1.28f, 1.16f),
@@ -159,6 +169,7 @@ namespace TR.EditorTools
                 blurb = "Black rock with fire in its cracks. Tight bends between the spires, and lava on every side.",
                 look = new TrackLook
                 {
+                    cover = .7f, cloudSun = .1f, cloudSky = .04f, cloudBelow = new Color(.45f, .12f, .06f), airBlue = 0, shadows = new Color(1.02f, .98f, 1f), highlights = new Color(1.05f, 1f, .92f),
                     id = "hell", sky = "hell_sky", toSun = new Vector2(.812f, -.584f), skyExposure = .95f, sunPitch = 26, sunIntensity = 3.4f, sun = new Color(1f, .62f, .4f),
                     surface = "dark_rock", ground = "dark_rock_02", cliff = "dark_rock_02", markings = .25f, gloss = .45f, lamp = new Color(6f, 2.3f, .6f), burnt = true,
                     glow = new Color(5f, 1.1f, .14f), ember = new Color(2.6f, .62f, .07f),
@@ -174,6 +185,7 @@ namespace TR.EditorTools
                 blurb = "Set off through the graveyard, climb to the clouds in the west, then fall all the way to the fire in the east.",
                 look = new TrackLook
                 {
+                    cover = .58f, cloudSun = .28f, cloudSky = .4f, cloudBelow = new Color(.34f, .34f, .46f), airBlue = .5f, shadows = new Color(.94f, .97f, 1.12f), highlights = new Color(1f, 1.01f, 1.03f),
                     id = "afterlife", burnt = true, sky = "afterlife_sky", toSun = new Vector2(.846f, -.534f), skyExposure = .8f, sunPitch = 30, sunIntensity = 1.8f, sun = new Color(.78f, .8f, 1f),
                     surface = "cobblestone_floor_03", pattern = true, markings = .3f, gloss = .55f, lamp = new Color(.7f, 2.3f, 2.2f), water = new Color(.82f, .85f, 1f), waterShade = new Color(.3f, .34f, .56f),
                     glow = new Color(4f, .9f, .12f), glowEdge = -160,

@@ -18,6 +18,7 @@ Shader "TR/CarPaint"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+        #include "Assets/Shaders/Scatter.hlsl"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_MetallicGlossMap); TEXTURE2D(_BumpMap); TEXTURE2D(_EmissionMap);
         CBUFFER_START(UnityPerMaterial)
@@ -73,7 +74,7 @@ Shader "TR/CarPaint"
             s.clearCoatMask = mask * _Coat;
             s.clearCoatSmoothness = .94;
             half4 c = UniversalFragmentPBR(d, s, false, true, false, true, true, false, true);
-            return half4(BlendDistanceFog(c.rgb, i.positionCS), 1);
+            return half4(Aerial(c.rgb, i.positionWS, i.positionCS), 1);
         }
 
         float4 VertShadow(Attributes v) : SV_POSITION

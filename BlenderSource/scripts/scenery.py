@@ -7,7 +7,7 @@ import numpy as np
 from mathutils import Matrix, Vector, noise
 
 ROOT = '/Users/syabanf/Documents/works/3d-cart'
-SET = re.search(r'make_(\w+)\.py', ' '.join(sys.argv))[1]
+SET = re.findall(r'make_(\w+)\.py', ' '.join(sys.argv))[-1]
 OUT = f'{ROOT}/ThunderRally/Assets/Art/Track/{SET.title()}'
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=f'{ROOT}/BlenderSource/raw/{SET}.blend')
@@ -53,8 +53,65 @@ def images(m):
     return base, next((i for i in found if re.search('(?<!coat_)normal|_nor_', i.name, re.I)), None)
 
 
+def name_pictures():
+    """Several downloads in the Beyond set call their picture "Material.001", so each gets the name of its collection."""
+    for name, objs in sources.items():
+        for m in {m for o in objs for m in o.data.materials if m and m.use_nodes}:
+            for n in m.node_tree.nodes:
+                if n.type == 'TEX_IMAGE' and n.image and not n.image.name.startswith(name.title() + '_'):
+                    n.image.name = f'{name.title()}_{n.image.name}'
+
+
+def relief(a):
+    """Normal map worked out from the light and dark of a colour texture, for models that came without one."""
+    g = a[..., :3] @ np.array([.3, .59, .11], 'f')
+    dx, dy = np.roll(g, -1, 1) - np.roll(g, 1, 1), np.roll(g, -1, 0) - np.roll(g, 1, 0)
+    n = np.dstack((-dx * 1.6, -dy * 1.6, np.ones_like(g)))
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    return np.dstack((n * .5 + .5, np.ones_like(g)))
+
+
+def factor(p, socket):
+    """Number that a model multiplies its roughness or metal map by."""
+    link = p and p.inputs[socket].links
+    n = link and link[0].from_node
+    return next(i.default_value for i in n.inputs if not i.is_linked) if n and n.type == 'MATH' and n.operation == 'MULTIPLY' else 1
+
+
+def surface(m, a, size):
+    """Metal in RGB and smoothness in A, as URP wants them. A model without a roughness map gets its own value, varied by the colour."""
+    p = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    found = [n.image for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image]
+    both = next((i for i in found if 'metallicRoughness' in i.name), None)
+    rough = both or next((i for i in found if '_rough' in i.name), None)
+    metal = both or next((i for i in found if '_metal' in i.name), None)
+    value = p.inputs['Roughness'].default_value if p else .8
+    if rough:
+        smooth = 1 - factor(p, 'Roughness') * pixels(rough, size)[..., 1]
+        value = 1 - smooth.mean()
+    if not rough or smooth.std() < .01:              # one flat value: let the colour vary it
+        g = pixels_of(a, size)[..., :3] @ np.array([.3, .59, .11], 'f')
+        smooth = np.clip(1 - np.clip(value, .45, .9) + (g - g.mean()) * .35, .04, .8)
+    shine = factor(p, 'Metallic') * pixels(metal, size)[..., 2] if metal else np.zeros_like(smooth)
+    if metal and shine.std() < .01 and not re.search('metal|chrome|glass|window|steel', m.name + metal.name.replace('metallicRoughness', ''), re.I):
+        shine = np.zeros_like(smooth)                # downloads often mark brick, wood and stone as solid metal
+    if shine.shape != smooth.shape:
+        shine = np.full_like(smooth, shine.mean())
+    return np.dstack((shine, shine, shine, smooth))
+
+
+def pixels_of(a, size):
+    step = max(1, math.ceil(max(a.shape[:2]) / size))
+    return a[::step, ::step]
+
+
 def bright(g):
     return np.clip((g[..., :3] @ np.array([.3, .59, .11]) - .42) / .25, 0, 1)
+
+
+def slot_name(base, flag):
+    stem = re.sub(r'_(baseColor|diffuse|diff)|\.(png|jpe?g)|-min', '', base.name)
+    return re.sub(r'[^A-Za-z0-9]+', '', stem.title()) + (f'_{flag}' if flag else '')
 
 
 SHINE = {}                                           # material name: finds the lit parts of a texture; the default is by brightness
@@ -67,8 +124,7 @@ def slot(m, size, flag, plain):
         return 'LampGlass'
     if not base:
         return plain if isinstance(plain, str) else next(s for rx, s in plain.items() if re.search(rx, m.name))
-    stem = re.sub(r'_(baseColor|diffuse|diff)|\.(png|jpe?g)|-min', '', base.name)
-    name = re.sub(r'[^A-Za-z0-9]+', '', stem.title()) + (f'_{flag}' if flag else '')
+    name = slot_name(base, flag)
     if name not in textures:
         a = pixels(base, size)
         mask = next((n.image for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and '_alpha' in n.image.name), None)
@@ -78,8 +134,9 @@ def slot(m, size, flag, plain):
             a[..., 3] = 1
         textures[name] = a.shape[:2]
         write(name + '_baseColor', a)
-        if normal and flag != 'cut':
-            write(name + '_normal', pixels(normal, size), True)
+        if flag not in ('cut', 'soft'):
+            write(name + '_normal', pixels(normal, size) if normal else relief(a), True)
+            write(name + '_metallicRoughness', surface(m, a, size // 2), True)
         if flag == 'glow':
             own = next((n.image for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and 'emissive' in n.image.name), None)
             g = pixels(own or base, size // 2)

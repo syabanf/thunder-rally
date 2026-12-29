@@ -11,11 +11,7 @@ sources['skull'] = [o for o in skull.children_recursive if o.type == 'MESH']
 for o in [skull, *skull.children_recursive]:
     scene.collection.objects.link(o)
 bpy.context.view_layer.update()
-for name, objs in sources.items():                   # several downloads call their picture "Material.001"
-    for m in {m for o in objs for m in o.data.materials if m and m.use_nodes}:
-        for n in m.node_tree.nodes:
-            if n.type == 'TEX_IMAGE' and n.image and not n.image.name.startswith(name.title() + '_'):
-                n.image.name = f'{name.title()}_{n.image.name}'
+name_pictures()
 
 
 def blank():

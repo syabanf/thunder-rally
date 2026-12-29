@@ -39,7 +39,7 @@ namespace TR.EditorTools
             var path = new GameObject("TrackPath").AddComponent<TrackPath>();
             path.data = Art.Load<TextAsset>($"{spec.Folder}{spec.id}_data.json");
             Camera cam = SceneKit.Camera(2600);
-            Volume post = SceneKit.Post(spec.id, look.exposure, .6f, look.contrast, look.saturation, look.grade);
+            Volume post = SceneKit.Post(spec.id, look.exposure, .6f, look.contrast, look.saturation, look.grade, look.shadows, look.highlights, look.warmth);
             cam.gameObject.AddComponent<Lens>().rays = look.rays;
             if (look.mirror)
             {
@@ -184,11 +184,10 @@ namespace TR.EditorTools
             }
 
             RenderSettings.sun = sun;
-            RenderSettings.skybox = Art.Mat("Sky_" + look.id, "Skybox/Panoramic", m =>
+            RenderSettings.skybox = Art.Mat("Sky_" + look.id, "TR/Sky", m =>
             {
                 m.SetTexture("_MainTex", Art.Load<Texture2D>($"Assets/Art/Sky/{look.sky}_4k.hdr"));
                 m.SetFloat("_Exposure", look.skyExposure);
-                m.SetFloat("_Rotation", 0);
                 m.SetColor("_Tint", look.skyTint);
             });
             RenderSettings.ambientMode = AmbientMode.Trilight;
@@ -202,6 +201,30 @@ namespace TR.EditorTools
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogColor = look.fog;
             RenderSettings.fogDensity = look.fogDensity;
+            Air(look);
+        }
+
+        static void Air(TrackLook look)
+        {
+            Color fog = look.fog.linear, sun = look.sun.linear * look.sunIntensity;
+            Vector4 With(Color c, float w) => new(c.r, c.g, c.b, w);
+            var go = new GameObject("Atmosphere");
+            go.SetActive(false);                 // it reads its settings the moment it is switched on
+            var air = go.AddComponent<Atmosphere>();
+            air.thick = With(Color.Lerp(Color.white, new Color(.6f, .92f, 1.5f), look.airBlue) * (look.fogDensity * .6f), 1 / look.airHeight);
+            air.sky = With(fog, 0);
+            air.sunlight = With(sun * look.glare, .76f);
+            if (look.cover > 0) air.clouds = Art.Mat("SkyClouds_" + look.id, "TR/Clouds", m =>
+            {
+                m.SetTexture("_Noise", Art.CloudNoise());
+                m.SetFloat("_Cover", look.cover);
+                m.SetFloat("_Base", look.cloudBase);
+                m.SetFloat("_Depth", look.cloudDepth);
+                m.SetVector("_Sun", sun * look.cloudSun);
+                m.SetVector("_Above", look.ambientSky.linear * look.cloudSky);
+                m.SetVector("_Below", look.cloudBelow.linear);
+            });
+            go.SetActive(true);
         }
     }
 }

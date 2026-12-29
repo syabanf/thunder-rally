@@ -195,7 +195,7 @@ namespace TR.EditorTools
         {
             Texture2D T(string file) => string.IsNullOrEmpty(file) ? null : Art.Load<Texture2D>(dir + file);
             bool kart = j.name.StartsWith("kart_"), metal = !string.IsNullOrEmpty(j.maps.metallicRoughness);
-            return Art.Mat(j.name, kart ? "TR/CarPaint" : "Universal Render Pipeline/Lit", m =>
+            return Art.Mat(j.name, kart ? "TR/CarPaint" : "TR/Lit", m =>
             {
                 m.SetTexture("_BaseMap", T(j.maps.baseColor));
                 m.SetTexture("_BumpMap", T(j.maps.normal));

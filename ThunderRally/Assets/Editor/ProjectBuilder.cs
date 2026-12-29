@@ -50,6 +50,7 @@ namespace TR.EditorTools
             urp.cascade2Split = .22f;
             urp.supportsCameraDepthTexture = false;
             urp.supportsCameraOpaqueTexture = false;
+            urp.colorGradingMode = ColorGradingMode.HighDynamicRange;
             urp.colorGradingLutSize = 32;
             var so = new SerializedObject(urp);
             so.FindProperty("m_MainLightShadowmapResolution").intValue = 2048;
@@ -195,7 +196,7 @@ namespace TR.EditorTools
             return cam;
         }
 
-        public static Volume Post(string name, float exposure, float bloom, float contrast, float saturation, Color filter)
+        public static Volume Post(string name, float exposure, float bloom, float contrast, float saturation, Color filter, Color? shadows = null, Color? highlights = null, float warmth = 0)
         {
             string path = $"Assets/Data/{name}_Post.asset";
             AssetDatabase.DeleteAsset(path);
@@ -213,6 +214,10 @@ namespace TR.EditorTools
             b.threshold.value = 1.05f; b.intensity.value = bloom; b.scatter.value = .62f; b.highQualityFiltering.value = false;
             var c = Add<ColorAdjustments>();
             c.postExposure.value = exposure; c.contrast.value = contrast; c.saturation.value = saturation; c.colorFilter.value = filter;
+            Add<WhiteBalance>().temperature.value = warmth;
+            var tones = Add<ShadowsMidtonesHighlights>();
+            Vector4 Tint(Color? c) { Color k = c ?? Color.white; return new Vector4(k.r, k.g, k.b, 0); }
+            tones.shadows.value = Tint(shadows); tones.highlights.value = Tint(highlights);
             var v = Add<Vignette>();
             v.intensity.value = .26f; v.smoothness.value = .45f;
             Add<ChromaticAberration>().intensity.value = 0;
