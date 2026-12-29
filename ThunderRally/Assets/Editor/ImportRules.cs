@@ -7,7 +7,7 @@ namespace TR.EditorTools
     /// Import settings by folder and name, so re-exported art always lands correctly.
     public class ImportRules : AssetPostprocessor
     {
-        public override uint GetVersion() => 11;
+        public override uint GetVersion() => 12;
         bool Set => Art.Sets.Any(s => In("Art/Track/" + s + "/"));      // shared scenery, not a circuit
         bool In(string folder) => assetPath.StartsWith("Assets/" + folder);
 
@@ -44,13 +44,13 @@ namespace TR.EditorTools
             else if (n.EndsWith("_metallicRoughness"))
             {
                 t.sRGBTexture = false;
-                t.maxTextureSize = 1024;
+                t.maxTextureSize = In("Art/Cars") ? 1024 : 256;       // gloss changes slowly over a wall or rock, and every track file carries its own copy
                 t.crunchedCompression = !In("Art/Cars");
             }
             else if (n.Contains("_nor_gl") || n.Contains("_Rough"))   // read as plain data by the track shaders
             {
                 t.sRGBTexture = false;
-                t.maxTextureSize = 1024;
+                t.maxTextureSize = n.Contains("_Rough") ? 512 : 1024;
                 t.anisoLevel = 8;
             }
             else if (n.Contains("_Diffuse")) { t.maxTextureSize = 2048; t.anisoLevel = 8; }

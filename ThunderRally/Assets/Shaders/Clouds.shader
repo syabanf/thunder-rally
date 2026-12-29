@@ -76,7 +76,7 @@ Shader "TR/Clouds"
                 float t = Reach(dir.y, _Base), end = min(Reach(dir.y, _Base + _Depth), t + _Depth * 9);
                 if (t > _Reach * 2.2) return half4(0, 0, 0, 1);
                 float haze = exp(-pow(t / _Reach, 1.5));
-                float stride = (end - t) / _CloudSteps, start = t;
+                float stride = (end - t) / _CloudSteps;
                 t += stride * InterleavedGradientNoise(i.positionCS.xy, (int)(_CloudTime * 7) & 63);
 
                 float mu = dot(dir, sun);
